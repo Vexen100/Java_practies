@@ -3,11 +3,13 @@ import java.util.Scanner;
 public class Task5 {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+
         while (true) {
             printMenu();
             if (!scanner.hasNextLine()) {
                 return;
             }
+
             String choice = scanner.nextLine().trim();
             if (choice.equals("1")) {
                 if (!runCalculation(scanner)) {
@@ -38,71 +40,75 @@ public class Task5 {
     }
 
     static boolean runCalculation(Scanner scanner) {
-        double[] data = new double[2];
+        double[] data = new double[3];
+
         while (true) {
             if (!readInput(scanner, data)) {
                 return false;
             }
+
             calculate(data);
-            if (!isValidResult(data[1])) {
-                System.out.println("Ошибка: результат слишком велик. Введите меньшее x.");
+            if (!isValidResult(data[2])) {
+                System.out.println("Ошибка: не удалось вычислить площадь. Введите другие стороны.");
                 continue;
             }
+
             printResult(data);
             return true;
         }
     }
 
     static boolean readInput(Scanner scanner, double[] data) {
-        while (true) {
-            System.out.print("Введите x > 0 (0 — выход): ");
-            if (!scanner.hasNextLine()) {
-                return false;
+        for (int i = 0; i < 2; i++) {
+            while (true) {
+                System.out.print("Введите сторону " + (i == 0 ? "a" : "b") + " (0 — выход): ");
+                if (!scanner.hasNextLine()) {
+                    return false;
+                }
+
+                String input = scanner.nextLine().trim();
+                if (input.equals("0")) {
+                    return false;
+                }
+
+                Scanner numberScanner = new Scanner(input);
+                if (!numberScanner.hasNextDouble()) {
+                    System.out.println("Ошибка: введите одно положительное число или 0 для выхода.");
+                    continue;
+                }
+
+                double value = numberScanner.nextDouble();
+                if (numberScanner.hasNext() || !isValidInput(value)) {
+                    System.out.println("Ошибка: введите одно положительное число или 0 для выхода.");
+                    continue;
+                }
+
+                data[i] = value;
+                break;
             }
-            String input = scanner.nextLine().trim();
-            if (input.equals("0")) {
-                return false;
-            }
-            Scanner numberScanner = new Scanner(input);
-            if (!numberScanner.hasNextDouble()) {
-                System.out.println("Ошибка: введите одно число или 0 для выхода.");
-                continue;
-            }
-            double x = numberScanner.nextDouble();
-            if (numberScanner.hasNext()) {
-                System.out.println("Ошибка: введите только одно число.");
-                continue;
-            }
-            if (!isValidInput(x)) {
-                System.out.println("Ошибка: x должно быть положительным конечным числом.");
-                continue;
-            }
-            data[0] = x;
-            return true;
         }
+        return true;
     }
 
-    static boolean isValidInput(double x) {
-        return x > 0 && Double.isFinite(x);
-    }
-
-    static boolean isValidResult(double y) {
-        return Double.isFinite(y);
+    static boolean isValidInput(double value) {
+        return value > 0 && Double.isFinite(value);
     }
 
     static void calculate(double[] data) {
-        double x = data[0];
-        data[1] = Math.pow(x, 5) + Math.pow(Math.log(x), 3)
-                + Math.sqrt(Math.pow(x, 3));
+        data[2] = data[0] * data[1];
+    }
+
+    static boolean isValidResult(double value) {
+        return value > 0 && Double.isFinite(value);
     }
 
     static void printResult(double[] data) {
-        System.out.println("Результат: y = " + data[1]);
+        System.out.println("Площадь прямоугольника: " + data[2]);
     }
 
     static void printProgramInfo() {
-        System.out.println("Программа вычисляет y = x^5 + ln(x)^3 + sqrt(x^3).");
-        System.out.println("Область допустимых значений: x > 0.");
+        System.out.println("Программа вычисляет площадь прямоугольника: S = a * b.");
+        System.out.println("Стороны должны быть положительными числами.");
     }
 
     static void printDeveloperInfo() {
