@@ -13,7 +13,11 @@ public class Rectangle extends Figure {
 
     @Override
     public double getArea() {
-        return width * height;
+        double area = width * height;
+        if (!Double.isFinite(area) || area <= 0) {
+            throw new IllegalArgumentException("Площадь вне допустимого диапазона.");
+        }
+        return area;
     }
 
     @Override
