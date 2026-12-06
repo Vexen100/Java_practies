@@ -25,7 +25,7 @@ public class TemperatureSensor {
         updateTemperature(temperature);
     }
 
-    public void updateTemperature(double newTemperature) {
+    public final void updateTemperature(double newTemperature) {
         if (!Double.isFinite(newTemperature)
                 || newTemperature < minTemperature || newTemperature > maxTemperature) {
             throw new IllegalArgumentException("Температура вне диапазона.");
