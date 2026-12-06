@@ -10,7 +10,11 @@ public class Circle extends Figure {
 
     @Override
     public double getArea() {
-        return Math.PI * radius * radius;
+        double area = Math.PI * radius * radius;
+        if (!Double.isFinite(area) || area <= 0) {
+            throw new IllegalArgumentException("Площадь вне допустимого диапазона.");
+        }
+        return area;
     }
 
     @Override
