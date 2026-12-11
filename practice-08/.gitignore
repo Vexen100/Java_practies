@@ -1,0 +1,5 @@
+/target/
+/.idea/
+*.iml
+/history.csv
+/history-*.tmp
