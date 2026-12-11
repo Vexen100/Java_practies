@@ -61,7 +61,7 @@ public class Task3 {
 
     static int readCount(Scanner scanner) {
         while (true) {
-            System.out.print("Количество фигур (0 — выход): ");
+            System.out.print("Количество фигур (1–10000, 0 — выход): ");
             if (!scanner.hasNextLine()) {
                 return 0;
             }
@@ -73,11 +73,11 @@ public class Task3 {
             Scanner numberScanner = new Scanner(input);
             if (numberScanner.hasNextInt()) {
                 int count = numberScanner.nextInt();
-                if (count > 0 && !numberScanner.hasNext()) {
+                if (count > 0 && count <= 10000 && !numberScanner.hasNext()) {
                     return count;
                 }
             }
-            System.out.println("Ошибка: введите одно положительное целое число или 0 для выхода.");
+            System.out.println("Ошибка: введите целое число от 1 до 10000 или 0 для выхода.");
         }
     }
 

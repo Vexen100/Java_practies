@@ -102,8 +102,9 @@ public class ConsoleInput {
             }
 
             try (Scanner numberScanner = new Scanner(input)) {
-                if (!numberScanner.hasNextDouble()) {
-                    throw new InputMismatchException();
+                if (!numberScanner.hasNext()) {
+                    System.out.println("Ошибка: введите число.");
+                    continue;
                 }
                 double value = numberScanner.nextDouble();
                 if (numberScanner.hasNext() || value <= 0 || !Double.isFinite(value)) {

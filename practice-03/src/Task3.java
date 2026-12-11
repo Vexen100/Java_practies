@@ -9,8 +9,8 @@ public class Task3 {
             return;
         }
         int n = scanner.nextInt();
-        if (n < 0) {
-            System.out.println("Размер массива не может быть отрицательным.");
+        if (n < 0 || n > 10000) {
+            System.out.println("Размер массива должен быть от 0 до 10000.");
             return;
         }
 

@@ -9,8 +9,8 @@ public class Task4 {
             return;
         }
         int n = scanner.nextInt();
-        if (n <= 0) {
-            System.out.println("Размер матрицы должен быть положительным.");
+        if (n <= 0 || n > 1000) {
+            System.out.println("Размер матрицы должен быть от 1 до 1000.");
             return;
         }
 
