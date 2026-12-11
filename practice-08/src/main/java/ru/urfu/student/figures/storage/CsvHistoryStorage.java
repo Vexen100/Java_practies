@@ -12,7 +12,6 @@ import org.apache.commons.csv.CSVRecord;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.UncheckedIOException;
-import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
@@ -30,13 +29,8 @@ public class CsvHistoryStorage {
     }
 
     public List<FigureResult> load() throws IOException {
-        Reader reader;
-        try {
-            reader = Files.newBufferedReader(file, StandardCharsets.UTF_8);
-        } catch (NoSuchFileException e) {
-            return new ArrayList<>();
-        }
-        try (reader; CSVParser parser = CSVFormat.DEFAULT.parse(reader)) {
+        try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8);
+             CSVParser parser = CSVFormat.DEFAULT.parse(reader)) {
             List<CSVRecord> rows = parser.getRecords();
             if (rows.isEmpty() || !isHeader(rows.get(0))) {
                 throw new IOException("Некорректный заголовок файла истории.");
@@ -46,6 +40,8 @@ public class CsvHistoryStorage {
                 results.add(readResult(rows.get(i)));
             }
             return results;
+        } catch (NoSuchFileException e) {
+            return new ArrayList<>();
         } catch (UncheckedIOException e) {
             throw e.getCause();
         }
@@ -72,8 +68,7 @@ public class CsvHistoryStorage {
     public void save(List<FigureResult> results) throws IOException {
         Path temporary = Files.createTempFile(file.getParent(), "history-", ".tmp");
         try {
-            try (Writer writer = Files.newBufferedWriter(temporary, StandardCharsets.UTF_8);
-                 CSVPrinter printer = new CSVPrinter(writer, CSVFormat.DEFAULT)) {
+            try (CSVPrinter printer = CSVFormat.DEFAULT.print(temporary, StandardCharsets.UTF_8)) {
                 printer.printRecord("type", "description", "area");
                 for (FigureResult result : results) {
                     printer.printRecord(result.type().name(), result.description(), result.area());
