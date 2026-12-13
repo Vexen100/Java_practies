@@ -4,6 +4,26 @@
 
 Корневой пакет `ru.urfu.student.figures`: `app` отвечает за запуск и консольный интерфейс, `model` — за фигуры, перечисление и запись, `service` — за расчеты, сортировку и историю, `exception` — за собственные исключения.
 
+## Структура проекта
+
+```text
+practice-07/
+├── README.md
+└── src/
+    └── ru/
+        └── urfu/
+            └── student/
+                └── figures/
+                    ├── app/
+                    ├── exception/
+                    ├── model/
+                    └── service/
+```
+
+Корень исходников — `src`. GitHub может показывать последовательность вложенных папок одной строкой `src/ru/urfu/student/figures`; это отдельные каталоги, а не одна папка.
+
+В IntelliJ IDEA откройте `practice-07`, выберите JDK 17 или новее и отметьте папку `src` как Sources Root (Mark Directory as → Sources Root). Запускайте класс `ru.urfu.student.figures.app.Main`.
+
 ## Запуск (JDK 17 или новее)
 
 Из папки `practice-07`:
