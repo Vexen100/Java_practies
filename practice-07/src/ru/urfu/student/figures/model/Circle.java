@@ -29,7 +29,7 @@ public class Circle extends Figure {
 
     @Override
     public String toString() {
-        return "Круг: r = " + radius;
+        return "Круглый участок (радиус " + radius + " м)";
     }
 
     @Override

@@ -1,12 +1,14 @@
 package ru.urfu.student.figures.app;
 
 import ru.urfu.student.figures.exception.EmptyHistoryException;
+import ru.urfu.student.figures.exception.InvalidAreaException;
 import ru.urfu.student.figures.model.Figure;
 import ru.urfu.student.figures.model.FigureResult;
 import ru.urfu.student.figures.service.CalculationHistory;
 import ru.urfu.student.figures.service.FigureService;
 
 import java.util.List;
+import java.util.Locale;
 
 public class ConsoleMenu {
     private final ConsoleInput input;
@@ -28,7 +30,6 @@ public class ConsoleMenu {
             }
             if (choice.equals("1")) {
                 if (!runCalculation()) {
-                    System.out.println("До свидания!");
                     return;
                 }
             } else if (choice.equals("2")) {
@@ -48,7 +49,7 @@ public class ConsoleMenu {
     }
 
     private void printMenu() {
-        System.out.println("=== Главное меню ===");
+        System.out.println("=== Калькулятор площадей участков ===");
         System.out.println("1. Выполнить расчет");
         System.out.println("2. Информация о программе");
         System.out.println("3. Информация о разработчике");
@@ -58,73 +59,95 @@ public class ConsoleMenu {
     }
 
     private boolean runCalculation() {
-        int count = input.readCount();
-        if (count == 0) {
-            return false;
-        }
-
-        Figure[] figures = new Figure[count];
-        for (int i = 0; i < figures.length; i++) {
-            System.out.println("Фигура №" + (i + 1));
-            Figure figure = input.readFigure();
-            if (figure == null) {
+        Figure[] figures = new Figure[10000];
+        int count = 0;
+        double total = 0;
+        System.out.println("Добавляйте непересекающиеся участки. Размеры в метрах.");
+        System.out.println("0 при вводе размера отменяет добавление участка.");
+        while (count < figures.length) {
+            input.printFigureMenu();
+            String choice = input.readChoice();
+            if (choice == null) {
                 return false;
             }
-            figures[i] = figure;
+            if (choice.equals("0")) {
+                break;
+            }
+            if (!choice.equals("1") && !choice.equals("2")) {
+                System.out.println("Ошибка: выберите 0, 1 или 2.");
+                continue;
+            }
+            try {
+                Figure figure = input.readFigure(choice);
+                if (figure == null) {
+                    System.out.println("Участок не добавлен.");
+                    continue;
+                }
+                double area = figure.getArea();
+                if (!Double.isFinite(total + area)) {
+                    System.out.println("Ошибка: общая площадь слишком велика.");
+                    continue;
+                }
+                figures[count] = figure;
+                count++;
+                total += area;
+                System.out.println("Площадь участка: " + formatArea(area));
+                System.out.println();
+            } catch (IllegalArgumentException | InvalidAreaException e) {
+                System.out.println("Ошибка: " + e.getMessage());
+            }
         }
-
-        history.add(service.calculate(figures));
-        printResults(figures);
+        if (count == 0) {
+            System.out.println("Расчет не выполнен: участки не добавлены.");
+            return true;
+        }
+        if (count == figures.length) {
+            System.out.println("Достигнут предел: 10000 участков.");
+        }
+        history.add(service.calculate(figures, count));
+        printResults(figures, count, total);
         return true;
     }
 
-    private void printResults(Figure[] figures) {
-        System.out.println("До сортировки:");
-        printFigures(figures);
-
-        if (figures.length >= 2) {
-            System.out.println("Сравнение первых двух фигур:");
-            System.out.println("equals: " + figures[0].equals(figures[1]));
-            System.out.println("hashCode совпадает: "
-                    + (figures[0].hashCode() == figures[1].hashCode()));
+    private void printResults(Figure[] figures, int count, double total) {
+        service.sort(figures, count);
+        System.out.println("=== Итоги расчета (по возрастанию площади) ===");
+        for (int i = 0; i < count; i++) {
+            Figure figure = figures[i];
+            System.out.println((i + 1) + ". " + figure + " — " + formatArea(figure.getArea()));
         }
-
-        service.sort(figures);
-        System.out.println("После сортировки:");
-        printFigures(figures);
+        System.out.println("Общая площадь: " + formatArea(total));
     }
 
-    private void printFigures(Figure[] figures) {
-        for (Figure figure : figures) {
-            System.out.println(figure.toString());
-            System.out.println("Площадь: " + figure.getArea());
-        }
+    private String formatArea(double area) {
+        String pattern = area < 0.01 || area >= 1000000000 ? "%.6g" : "%.2f";
+        return String.format(Locale.ROOT, pattern, area).replace('.', ',') + " м²";
     }
 
     private void printHistory() {
         try {
             List<FigureResult> sorted = history.sortedResults();
-            System.out.println("История расчетов по возрастанию площади:");
+            System.out.println("=== История участков (по возрастанию площади) ===");
             for (FigureResult result : sorted) {
-                System.out.println(result.description());
-                System.out.println("Площадь: " + result.area());
+                System.out.println(result.description() + " — " + formatArea(result.area()));
             }
         } catch (EmptyHistoryException e) {
-            System.out.println("Ошибка: " + e.getMessage());
+            System.out.println(e.getMessage());
         }
     }
 
     private void printProgramInfo() {
-        System.out.println("Программа вычисляет площади геометрических фигур.");
-        System.out.println("Прямоугольник: S = a * b.");
-        System.out.println("Круг: S = pi * r * r.");
-        System.out.println("Размеры фигур должны быть положительными числами.");
-        System.out.println("Фигуры сортируются по возрастанию площади.");
-        System.out.println("Результаты сохраняются в истории текущего запуска.");
+        System.out.println("Программа помогает планировать благоустройство территории:");
+        System.out.println("рассчитывает площади отдельных участков и общую площадь работ.");
+        System.out.println("Участки должны быть непересекающимися. Размеры вводятся в метрах.");
+        System.out.println("Прямоугольник: S = длина * ширина; круг: S = pi * r * r.");
+        System.out.println("За один расчет можно добавить до 10000 участков.");
+        System.out.println("Площади отображаются приближенно в квадратных метрах.");
+        System.out.println("Итоги упорядочены по возрастанию площади.");
+        System.out.println("История содержит площади отдельных участков за текущий запуск.");
     }
 
     private void printDeveloperInfo() {
-        System.out.println("Разработчик:");
-        System.out.println("Олейников Иван");
+        System.out.println("Разработчик: Олейников Иван");
     }
 }

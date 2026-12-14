@@ -8,15 +8,15 @@ import java.util.Arrays;
 import java.util.List;
 
 public class FigureService {
-    public List<FigureResult> calculate(Figure[] figures) {
+    public List<FigureResult> calculate(Figure[] figures, int count) {
         List<FigureResult> results = new ArrayList<>();
-        for (Figure figure : figures) {
-            results.add(FigureResult.fromFigure(figure));
+        for (int i = 0; i < count; i++) {
+            results.add(FigureResult.fromFigure(figures[i]));
         }
         return results;
     }
 
-    public void sort(Figure[] figures) {
-        Arrays.sort(figures);
+    public void sort(Figure[] figures, int count) {
+        Arrays.sort(figures, 0, count);
     }
 }

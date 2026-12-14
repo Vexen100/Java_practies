@@ -1,6 +1,6 @@
 public enum FigureType {
-    RECTANGLE("Прямоугольник"),
-    CIRCLE("Круг");
+    RECTANGLE("Прямоугольный участок"),
+    CIRCLE("Круглый участок");
 
     private final String name;
 

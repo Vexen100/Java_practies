@@ -28,7 +28,7 @@ public class Rectangle extends Figure {
 
     @Override
     public String toString() {
-        return "Прямоугольник: a = " + width + ", b = " + height;
+        return "Прямоугольный участок (" + width + " × " + height + " м)";
     }
 
     @Override
