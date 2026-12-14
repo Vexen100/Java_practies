@@ -93,9 +93,20 @@ public class ConsoleMenu {
                 count++;
                 total += area;
                 System.out.println("Площадь участка: " + formatArea(area));
-                System.out.println();
+                System.out.println("Текущая общая площадь: " + formatArea(total));
             } catch (IllegalArgumentException | InvalidAreaException e) {
                 System.out.println("Ошибка: " + e.getMessage());
+                continue;
+            }
+            if (count < figures.length) {
+                String next = readContinuation();
+                if (next == null) {
+                    return false;
+                }
+                if (next.equals("0")) {
+                    break;
+                }
+                System.out.println();
             }
         }
         if (count == 0) {
@@ -114,14 +125,33 @@ public class ConsoleMenu {
         return true;
     }
 
+    private String readContinuation() {
+        while (true) {
+            System.out.print("Добавить еще участок? (1 — да, 0 — нет): ");
+            String choice = input.readChoice();
+            if (choice == null || choice.equals("1") || choice.equals("0")) {
+                return choice;
+            }
+            System.out.println("Ошибка: выберите 1 или 0.");
+        }
+    }
+
     private void printResults(Figure[] figures, int count, double total) {
         service.sort(figures, count);
-        System.out.println("=== Итоги расчета (по возрастанию площади) ===");
+        System.out.println("=== Итоги расчета ===");
+        System.out.println("Количество участков: " + count);
+        System.out.println("Участки по возрастанию площади:");
         for (int i = 0; i < count; i++) {
             Figure figure = figures[i];
-            System.out.println((i + 1) + ". " + figure + " — " + formatArea(figure.getArea()));
+            double area = figure.getArea();
+            System.out.println((i + 1) + ". " + figure + " — " + formatArea(area));
+        }
+        if (count > 1) {
+            System.out.println("Наименьшая площадь: " + formatArea(figures[0].getArea()));
+            System.out.println("Наибольшая площадь: " + formatArea(figures[count - 1].getArea()));
         }
         System.out.println("Общая площадь: " + formatArea(total));
+        System.out.println("Расчет завершен.");
     }
 
     private String formatArea(double area) {
@@ -146,6 +176,8 @@ public class ConsoleMenu {
         System.out.println("рассчитывает площади отдельных участков и общую площадь работ.");
         System.out.println("Участки должны быть непересекающимися. Размеры вводятся в метрах.");
         System.out.println("Прямоугольник: S = длина * ширина; круг: S = pi * r * r.");
+        System.out.println("После каждого участка видна текущая общая площадь.");
+        System.out.println("В итогах можно сравнить наименьшую и наибольшую площади.");
         System.out.println("За один расчет можно добавить до 10000 участков.");
         System.out.println("Площади отображаются приближенно в квадратных метрах.");
         System.out.println("Итоги упорядочены по возрастанию площади.");
