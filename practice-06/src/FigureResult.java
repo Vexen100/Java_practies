@@ -4,9 +4,7 @@ public record FigureResult(FigureType type, String description, double area)
         if (type == null || description == null || description.isBlank()) {
             throw new IllegalArgumentException("Не указаны данные фигуры.");
         }
-        if (!Double.isFinite(area) || area <= 0) {
-            throw new IllegalArgumentException("Площадь вне допустимого диапазона.");
-        }
+        Figure.validateArea(area);
     }
 
     public static FigureResult fromFigure(Figure figure) {

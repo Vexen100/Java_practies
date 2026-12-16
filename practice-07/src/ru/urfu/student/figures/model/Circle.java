@@ -1,8 +1,6 @@
 package ru.urfu.student.figures.model;
 
-import ru.urfu.student.figures.exception.InvalidAreaException;
-
-public class Circle extends Figure {
+public final class Circle extends Figure {
     private final double radius;
     private final double area;
 
@@ -12,9 +10,7 @@ public class Circle extends Figure {
         }
         this.radius = radius;
         area = Math.PI * radius * radius;
-        if (!Double.isFinite(area) || area <= 0) {
-            throw new InvalidAreaException("Площадь вне допустимого диапазона.");
-        }
+        validateArea(area);
     }
 
     @Override

@@ -6,6 +6,10 @@ import java.util.Locale;
 import java.util.Scanner;
 
 public class Main {
+    private static final int MAX_FIGURES = 10_000;
+    private static final double SMALL_AREA_THRESHOLD = 0.01;
+    private static final double LARGE_AREA_THRESHOLD = 1_000_000_000;
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         List<FigureResult> history = new ArrayList<>();
@@ -47,7 +51,7 @@ public class Main {
     }
 
     static boolean runCalculation(Scanner scanner, List<FigureResult> history) {
-        Figure[] figures = new Figure[10000];
+        Figure[] figures = new Figure[MAX_FIGURES];
         int count = 0;
         double total = 0;
         System.out.println("Добавляйте непересекающиеся участки. Размеры в метрах.");
@@ -60,10 +64,6 @@ public class Main {
             }
             if (choice.equals("0")) {
                 break;
-            }
-            if (!choice.equals("1") && !choice.equals("2")) {
-                System.out.println("Ошибка: выберите 0, 1 или 2.");
-                continue;
             }
             try {
                 Figure figure = readFigure(scanner, choice);
@@ -101,7 +101,7 @@ public class Main {
             return true;
         }
         if (count == figures.length) {
-            System.out.println("Достигнут предел: 10000 участков.");
+            System.out.println("Достигнут предел: " + MAX_FIGURES + " участков.");
         }
         for (int i = 0; i < count; i++) {
             history.add(FigureResult.fromFigure(figures[i]));
@@ -140,7 +140,7 @@ public class Main {
     }
 
     static String formatArea(double area) {
-        String pattern = area < 0.01 || area >= 1000000000 ? "%.6g" : "%.2f";
+        String pattern = area < SMALL_AREA_THRESHOLD || area >= LARGE_AREA_THRESHOLD ? "%.6g" : "%.2f";
         return String.format(Locale.ROOT, pattern, area).replace('.', ',') + " м²";
     }
 
@@ -164,7 +164,7 @@ public class Main {
         System.out.println("Прямоугольник: S = длина * ширина; круг: S = pi * r * r.");
         System.out.println("После каждого участка видна текущая общая площадь.");
         System.out.println("В итогах можно сравнить наименьшую и наибольшую площади.");
-        System.out.println("За один расчет можно добавить до 10000 участков.");
+        System.out.println("За один расчет можно добавить до " + MAX_FIGURES + " участков.");
         System.out.println("Площади отображаются приближенно в квадратных метрах.");
         System.out.println("Итоги упорядочены по возрастанию площади.");
         System.out.println("История содержит площади отдельных участков за текущий запуск.");
@@ -188,7 +188,17 @@ public class Main {
     }
 
     static Figure readFigure(Scanner scanner, String choice) {
-        FigureType type = choice.equals("1") ? FigureType.RECTANGLE : FigureType.CIRCLE;
+        FigureType type = null;
+        FigureType[] types = FigureType.values();
+        for (int i = 0; i < types.length; i++) {
+            if (Integer.toString(i + 1).equals(choice)) {
+                type = types[i];
+                break;
+            }
+        }
+        if (type == null) {
+            throw new IllegalArgumentException("Неизвестная форма участка.");
+        }
         switch (type) {
             case RECTANGLE:
                 double length = readPositive(scanner, "Введите длину (м): ");
@@ -215,14 +225,14 @@ public class Main {
         while (true) {
             System.out.print(prompt);
             String input = readChoice(scanner);
-            if (input == null || input.equals("0")) {
+            if (input == null) {
                 return 0;
             }
             try (Scanner numberScanner = new Scanner(input.replace(',', '.'))) {
                 numberScanner.useLocale(Locale.ROOT);
                 if (numberScanner.hasNextDouble()) {
                     double value = numberScanner.nextDouble();
-                    if (!numberScanner.hasNext() && value > 0 && Double.isFinite(value)) {
+                    if (!numberScanner.hasNext() && value >= 0 && Double.isFinite(value)) {
                         return value;
                     }
                 }

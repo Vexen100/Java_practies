@@ -2,6 +2,10 @@ import java.util.Locale;
 import java.util.Scanner;
 
 public class Task3 {
+    private static final int MAX_FIGURES = 10_000;
+    private static final double SMALL_AREA_THRESHOLD = 0.01;
+    private static final double LARGE_AREA_THRESHOLD = 1_000_000_000;
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -39,7 +43,7 @@ public class Task3 {
     }
 
     static boolean runCalculation(Scanner scanner) {
-        Figure[] figures = new Figure[10000];
+        Figure[] figures = new Figure[MAX_FIGURES];
         int count = 0;
         double total = 0;
         System.out.println("Добавляйте непересекающиеся участки. Размеры в метрах.");
@@ -93,7 +97,7 @@ public class Task3 {
             return true;
         }
         if (count == figures.length) {
-            System.out.println("Достигнут предел: 10000 участков.");
+            System.out.println("Достигнут предел: " + MAX_FIGURES + " участков.");
         }
         printResults(figures, count, total);
         return true;
@@ -136,7 +140,7 @@ public class Task3 {
     }
 
     static String formatArea(double area) {
-        String pattern = area < 0.01 || area >= 1000000000 ? "%.6g" : "%.2f";
+        String pattern = area < SMALL_AREA_THRESHOLD || area >= LARGE_AREA_THRESHOLD ? "%.6g" : "%.2f";
         return String.format(Locale.ROOT, pattern, area).replace('.', ',') + " м²";
     }
 
@@ -147,7 +151,7 @@ public class Task3 {
         System.out.println("Прямоугольник: S = длина * ширина; круг: S = pi * r * r.");
         System.out.println("После каждого участка видна текущая общая площадь.");
         System.out.println("В итогах можно сравнить наименьшую и наибольшую площади.");
-        System.out.println("За один расчет можно добавить до 10000 участков.");
+        System.out.println("За один расчет можно добавить до " + MAX_FIGURES + " участков.");
         System.out.println("Площади отображаются приближенно в квадратных метрах.");
     }
 
@@ -167,7 +171,7 @@ public class Task3 {
     }
 
     static Figure readFigure(Scanner scanner, String choice) {
-        if (choice.equals("1")) {
+        if ("1".equals(choice)) {
             double length = readPositive(scanner, "Введите длину (м): ");
             if (length == 0) {
                 return null;
@@ -177,6 +181,9 @@ public class Task3 {
                 return null;
             }
             return new Rectangle(length, width);
+        }
+        if (!"2".equals(choice)) {
+            throw new IllegalArgumentException("Неизвестная форма участка.");
         }
         double radius = readPositive(scanner, "Введите радиус (м): ");
         if (radius == 0) {
@@ -189,14 +196,14 @@ public class Task3 {
         while (true) {
             System.out.print(prompt);
             String input = readChoice(scanner);
-            if (input == null || input.equals("0")) {
+            if (input == null) {
                 return 0;
             }
             try (Scanner numberScanner = new Scanner(input.replace(',', '.'))) {
                 numberScanner.useLocale(Locale.ROOT);
                 if (numberScanner.hasNextDouble()) {
                     double value = numberScanner.nextDouble();
-                    if (!numberScanner.hasNext() && value > 0 && Double.isFinite(value)) {
+                    if (!numberScanner.hasNext() && value >= 0 && Double.isFinite(value)) {
                         return value;
                     }
                 }

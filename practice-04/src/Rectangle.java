@@ -1,28 +1,26 @@
-public class Rectangle extends Figure {
+public final class Rectangle extends Figure {
+    private final double length;
     private final double width;
-    private final double height;
 
-    public Rectangle(double width, double height) {
-        if (!Double.isFinite(width) || !Double.isFinite(height)
-                || width <= 0 || height <= 0) {
+    public Rectangle(double length, double width) {
+        if (!Double.isFinite(length) || !Double.isFinite(width)
+                || length <= 0 || width <= 0) {
             throw new IllegalArgumentException("Стороны должны быть положительными числами.");
         }
+        this.length = length;
         this.width = width;
-        this.height = height;
     }
 
     @Override
     public double getArea() {
-        double area = width * height;
-        if (!Double.isFinite(area) || area <= 0) {
-            throw new IllegalArgumentException("Площадь вне допустимого диапазона.");
-        }
+        double area = length * width;
+        validateArea(area);
         return area;
     }
 
     @Override
     public String toString() {
-        return "Прямоугольный участок (" + width + " × " + height + " м)";
+        return "Прямоугольный участок (" + length + " × " + width + " м)";
     }
 
     @Override
@@ -34,12 +32,12 @@ public class Rectangle extends Figure {
             return false;
         }
         Rectangle other = (Rectangle) obj;
-        return Double.compare(width, other.width) == 0
-                && Double.compare(height, other.height) == 0;
+        return Double.compare(length, other.length) == 0
+                && Double.compare(width, other.width) == 0;
     }
 
     @Override
     public int hashCode() {
-        return 31 * Double.hashCode(width) + Double.hashCode(height);
+        return 31 * Double.hashCode(length) + Double.hashCode(width);
     }
 }

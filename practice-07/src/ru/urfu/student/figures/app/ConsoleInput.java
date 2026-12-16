@@ -9,13 +9,22 @@ import java.util.Scanner;
 
 public class ConsoleInput {
     private final Scanner scanner;
+    private boolean inputEnded;
 
     public ConsoleInput(Scanner scanner) {
         this.scanner = scanner;
     }
 
     public String readChoice() {
-        return scanner.hasNextLine() ? scanner.nextLine().trim() : null;
+        if (!scanner.hasNextLine()) {
+            inputEnded = true;
+            return null;
+        }
+        return scanner.nextLine().trim();
+    }
+
+    public boolean isInputEnded() {
+        return inputEnded;
     }
 
     public void printFigureMenu() {
@@ -27,8 +36,18 @@ public class ConsoleInput {
         System.out.print("Выберите форму участка: ");
     }
 
+    private FigureType figureType(String choice) {
+        FigureType[] types = FigureType.values();
+        for (int i = 0; i < types.length; i++) {
+            if (Integer.toString(i + 1).equals(choice)) {
+                return types[i];
+            }
+        }
+        throw new IllegalArgumentException("Неизвестная форма участка.");
+    }
+
     public Figure readFigure(String choice) {
-        FigureType type = choice.equals("1") ? FigureType.RECTANGLE : FigureType.CIRCLE;
+        FigureType type = figureType(choice);
         switch (type) {
             case RECTANGLE:
                 double length = readPositive("Введите длину (м): ");
@@ -55,12 +74,15 @@ public class ConsoleInput {
         while (true) {
             System.out.print(prompt);
             String input = readChoice();
-            if (input == null || input.equals("0")) {
+            if (input == null) {
                 return 0;
             }
             try {
                 double value = Double.parseDouble(input.replace(',', '.'));
-                if (value <= 0 || !Double.isFinite(value)) {
+                if (value == 0) {
+                    return 0;
+                }
+                if (value < 0 || !Double.isFinite(value)) {
                     throw new IllegalArgumentException("Размер должен быть положительным конечным числом.");
                 }
                 return value;

@@ -11,13 +11,14 @@ import java.util.List;
 import java.util.Locale;
 
 public class ConsoleMenu {
+    private static final double SMALL_AREA_THRESHOLD = 0.01;
+    private static final double LARGE_AREA_THRESHOLD = 1_000_000_000;
+
     private final ConsoleInput input;
-    private final FigureService service;
     private final CalculationHistory history;
 
-    public ConsoleMenu(ConsoleInput input, FigureService service, CalculationHistory history) {
+    public ConsoleMenu(ConsoleInput input, CalculationHistory history) {
         this.input = input;
-        this.service = service;
         this.history = history;
     }
 
@@ -59,12 +60,10 @@ public class ConsoleMenu {
     }
 
     private boolean runCalculation() {
-        Figure[] figures = new Figure[10000];
-        int count = 0;
-        double total = 0;
+        FigureService calculation = new FigureService();
         System.out.println("Добавляйте непересекающиеся участки. Размеры в метрах.");
         System.out.println("0 при вводе размера отменяет добавление участка.");
-        while (count < figures.length) {
+        while (!calculation.isFull()) {
             input.printFigureMenu();
             String choice = input.readChoice();
             if (choice == null) {
@@ -73,31 +72,13 @@ public class ConsoleMenu {
             if (choice.equals("0")) {
                 break;
             }
-            if (!choice.equals("1") && !choice.equals("2")) {
-                System.out.println("Ошибка: выберите 0, 1 или 2.");
+            if (!addFigure(calculation, choice)) {
+                if (input.isInputEnded()) {
+                    return false;
+                }
                 continue;
             }
-            try {
-                Figure figure = input.readFigure(choice);
-                if (figure == null) {
-                    System.out.println("Участок не добавлен.");
-                    continue;
-                }
-                double area = figure.getArea();
-                if (!Double.isFinite(total + area)) {
-                    System.out.println("Ошибка: общая площадь слишком велика.");
-                    continue;
-                }
-                figures[count] = figure;
-                count++;
-                total += area;
-                System.out.println("Площадь участка: " + formatArea(area));
-                System.out.println("Текущая общая площадь: " + formatArea(total));
-            } catch (IllegalArgumentException | InvalidAreaException e) {
-                System.out.println("Ошибка: " + e.getMessage());
-                continue;
-            }
-            if (count < figures.length) {
+            if (!calculation.isFull()) {
                 String next = readContinuation();
                 if (next == null) {
                     return false;
@@ -108,16 +89,39 @@ public class ConsoleMenu {
                 System.out.println();
             }
         }
-        if (count == 0) {
-            System.out.println("Расчет не выполнен: участки не добавлены.");
-            return true;
-        }
-        if (count == figures.length) {
-            System.out.println("Достигнут предел: 10000 участков.");
-        }
-        history.add(service.calculate(figures, count));
-        printResults(figures, count, total);
+        finishCalculation(calculation);
         return true;
+    }
+
+    private boolean addFigure(FigureService calculation, String choice) {
+        try {
+            Figure figure = input.readFigure(choice);
+            if (figure == null) {
+                if (!input.isInputEnded()) {
+                    System.out.println("Участок не добавлен.");
+                }
+                return false;
+            }
+            calculation.add(figure);
+            System.out.println("Площадь участка: " + formatArea(figure.getArea()));
+            System.out.println("Текущая общая площадь: " + formatArea(calculation.getTotal()));
+            return true;
+        } catch (IllegalArgumentException | InvalidAreaException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+            return false;
+        }
+    }
+
+    private void finishCalculation(FigureService calculation) {
+        if (calculation.getCount() == 0) {
+            System.out.println("Расчет не выполнен: участки не добавлены.");
+            return;
+        }
+        if (calculation.isFull()) {
+            System.out.println("Достигнут предел: " + FigureService.MAX_FIGURES + " участков.");
+        }
+        history.add(calculation.toResults());
+        printResults(calculation);
     }
 
     private String readContinuation() {
@@ -131,8 +135,9 @@ public class ConsoleMenu {
         }
     }
 
-    private void printResults(Figure[] figures, int count, double total) {
-        service.sort(figures, count);
+    private void printResults(FigureService calculation) {
+        Figure[] figures = calculation.sortedFigures();
+        int count = figures.length;
         System.out.println("=== Итоги расчета ===");
         System.out.println("Количество участков: " + count);
         System.out.println("Участки по возрастанию площади:");
@@ -145,12 +150,12 @@ public class ConsoleMenu {
             System.out.println("Наименьшая площадь: " + formatArea(figures[0].getArea()));
             System.out.println("Наибольшая площадь: " + formatArea(figures[count - 1].getArea()));
         }
-        System.out.println("Общая площадь: " + formatArea(total));
+        System.out.println("Общая площадь: " + formatArea(calculation.getTotal()));
         System.out.println("Расчет завершен.");
     }
 
     private String formatArea(double area) {
-        String pattern = area < 0.01 || area >= 1000000000 ? "%.6g" : "%.2f";
+        String pattern = area < SMALL_AREA_THRESHOLD || area >= LARGE_AREA_THRESHOLD ? "%.6g" : "%.2f";
         return String.format(Locale.ROOT, pattern, area).replace('.', ',') + " м²";
     }
 
@@ -173,7 +178,7 @@ public class ConsoleMenu {
         System.out.println("Прямоугольник: S = длина * ширина; круг: S = pi * r * r.");
         System.out.println("После каждого участка видна текущая общая площадь.");
         System.out.println("В итогах можно сравнить наименьшую и наибольшую площади.");
-        System.out.println("За один расчет можно добавить до 10000 участков.");
+        System.out.println("За один расчет можно добавить до " + FigureService.MAX_FIGURES + " участков.");
         System.out.println("Площади отображаются приближенно в квадратных метрах.");
         System.out.println("Итоги упорядочены по возрастанию площади.");
         System.out.println("История содержит площади отдельных участков за текущий запуск.");

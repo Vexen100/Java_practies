@@ -1,4 +1,4 @@
-public class Circle extends Figure {
+public final class Circle extends Figure {
     private final double radius;
 
     public Circle(double radius) {
@@ -11,9 +11,7 @@ public class Circle extends Figure {
     @Override
     public double getArea() {
         double area = Math.PI * radius * radius;
-        if (!Double.isFinite(area) || area <= 0) {
-            throw new IllegalArgumentException("Площадь вне допустимого диапазона.");
-        }
+        validateArea(area);
         return area;
     }
 
