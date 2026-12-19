@@ -1,3 +1,4 @@
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -230,10 +231,13 @@ public class Main {
             }
             try (Scanner numberScanner = new Scanner(input.replace(',', '.'))) {
                 numberScanner.useLocale(Locale.ROOT);
-                if (numberScanner.hasNextDouble()) {
-                    double value = numberScanner.nextDouble();
-                    if (!numberScanner.hasNext() && value >= 0 && Double.isFinite(value)) {
-                        return value;
+                if (numberScanner.hasNextBigDecimal()) {
+                    BigDecimal number = numberScanner.nextBigDecimal();
+                    if (!numberScanner.hasNext()) {
+                        double value = number.doubleValue();
+                        if (number.signum() == 0 || (value > 0 && Double.isFinite(value))) {
+                            return value;
+                        }
                     }
                 }
             }

@@ -5,6 +5,7 @@ import ru.urfu.student.figures.model.Figure;
 import ru.urfu.student.figures.model.FigureType;
 import ru.urfu.student.figures.model.Rectangle;
 
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 public class ConsoleInput {
@@ -78,11 +79,12 @@ public class ConsoleInput {
                 return 0;
             }
             try {
-                double value = Double.parseDouble(input.replace(',', '.'));
-                if (value == 0) {
+                BigDecimal number = new BigDecimal(input.replace(',', '.'));
+                if (number.signum() == 0) {
                     return 0;
                 }
-                if (value < 0 || !Double.isFinite(value)) {
+                double value = number.doubleValue();
+                if (value <= 0 || !Double.isFinite(value)) {
                     throw new IllegalArgumentException("Размер должен быть положительным конечным числом.");
                 }
                 return value;
