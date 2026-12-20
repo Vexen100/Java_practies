@@ -4,7 +4,6 @@ package ru.urfu.student.figures.model;
 public final class Circle extends Figure {
     // неизменяемые размеры участка, заданные при создании
     private final double radius;
-    private final double area;
 
     // проверка радиуса и создание круглого участка
     public Circle(double radius) {
@@ -12,8 +11,7 @@ public final class Circle extends Figure {
             throw new IllegalArgumentException("Радиус должен быть положительным числом.");
         }
         this.radius = radius;
-        area = Math.PI * radius * radius;
-        validateArea(area);
+        validateArea(getArea());
     }
 
     // получение формы участка из enum
@@ -25,7 +23,7 @@ public final class Circle extends Figure {
     // получение площади участка
     @Override
     public double getArea() {
-        return area;
+        return Math.PI * radius * radius;
     }
 
     // формирование строкового описания объекта

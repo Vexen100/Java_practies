@@ -13,13 +13,11 @@ import java.io.IOException;
 import java.io.Reader;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 // чтение и сохранение истории участков в CSV-файле
@@ -33,29 +31,29 @@ public class CsvHistoryStorage {
 
     // загрузка истории из CSV, пустая история при отсутствии файла
     public List<FigureResult> load() throws IOException {
+        // первая строка файла содержит названия столбцов
+        CSVFormat format = CSVFormat.DEFAULT.builder()
+                .setHeader()
+                .setSkipHeaderRecord(true)
+                .build();
         try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8);
-             CSVParser parser = CSVFormat.DEFAULT.parse(reader)) {
-            // чтение записей по одной без промежуточного списка строк файла
-            Iterator<CSVRecord> rows = parser.iterator();
-            if (!rows.hasNext() || !isHeader(rows.next())) {
+             CSVParser parser = format.parse(reader)) {
+            if (!parser.getHeaderNames().equals(List.of("type", "description", "area"))) {
                 throw new IOException("Некорректный заголовок файла истории.");
             }
             List<FigureResult> results = new ArrayList<>();
-            while (rows.hasNext()) {
-                results.add(readResult(rows.next()));
+            // чтение записей по одной
+            for (CSVRecord row : parser) {
+                results.add(readResult(row));
             }
             return results;
         } catch (NoSuchFileException e) {
             return new ArrayList<>();
         } catch (UncheckedIOException e) {
             throw e.getCause();
+        } catch (IllegalArgumentException e) {
+            throw new IOException("Некорректный заголовок файла истории.", e);
         }
-    }
-
-    // проверка названий и количества столбцов CSV
-    private boolean isHeader(CSVRecord row) {
-        return row.size() == 3 && row.get(0).equals("type")
-                && row.get(1).equals("description") && row.get(2).equals("area");
     }
 
     // преобразование строки CSV в запись результата с проверкой
@@ -64,9 +62,9 @@ public class CsvHistoryStorage {
             throw new IOException("Неверное количество полей в записи " + row.getRecordNumber());
         }
         try {
-            FigureType type = FigureType.valueOf(row.get(0));
-            double area = Double.parseDouble(row.get(2));
-            return new FigureResult(type, row.get(1), area);
+            FigureType type = FigureType.valueOf(row.get("type"));
+            double area = Double.parseDouble(row.get("area"));
+            return new FigureResult(type, row.get("description"), area);
         } catch (IllegalArgumentException | InvalidAreaException e) {
             throw new IOException("Некорректная запись " + row.getRecordNumber(), e);
         }
@@ -83,13 +81,8 @@ public class CsvHistoryStorage {
                     printer.printRecord(result.type().name(), result.description(), result.area());
                 }
             }
-            // атомарная замена файла при поддержке файловой системой
-            try {
-                Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING,
-                        StandardCopyOption.ATOMIC_MOVE);
-            } catch (AtomicMoveNotSupportedException e) {
-                Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING);
-            }
+            // замена истории после успешной записи
+            Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING);
         } finally {
             Files.deleteIfExists(temporary);
         }

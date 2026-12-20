@@ -2,6 +2,7 @@ package ru.urfu.student.figures.app;
 
 import ru.urfu.student.figures.service.CalculationHistory;
 
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 // точка входа калькулятора площадей участков
@@ -12,6 +13,10 @@ public class Main {
         ConsoleInput input = new ConsoleInput(scanner);
         CalculationHistory history = new CalculationHistory();
         ConsoleMenu menu = new ConsoleMenu(input, history);
-        menu.run();
+        try {
+            menu.run();
+        } catch (NoSuchElementException e) {
+            System.out.println("Ввод завершен.");
+        }
     }
 }

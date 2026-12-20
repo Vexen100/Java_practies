@@ -5,57 +5,40 @@ import ru.urfu.student.figures.model.Figure;
 import ru.urfu.student.figures.model.FigureType;
 import ru.urfu.student.figures.model.Rectangle;
 
-import java.math.BigDecimal;
 import java.util.Scanner;
 
 // чтение и проверка ввода, создание фигур выбранного типа
 public class ConsoleInput {
     private final Scanner scanner;
-    // флаг EOF для различения конца ввода и отмены размера
-    private boolean inputEnded;
 
     // передача общего Scanner для консольного ввода
     public ConsoleInput(Scanner scanner) {
         this.scanner = scanner;
     }
 
-    // чтение строки, null и установка флага при конце ввода
+    // чтение строки без крайних пробелов
     public String readChoice() {
-        if (!scanner.hasNextLine()) {
-            inputEnded = true;
-            return null;
-        }
         return scanner.nextLine().trim();
-    }
-
-    // проверка окончания потока ввода отдельно от отмены
-    public boolean isInputEnded() {
-        return inputEnded;
     }
 
     // вывод форм участков и команды завершения
     public void printFigureMenu() {
-        // массив допустимых форм из перечисления
-        FigureType[] types = FigureType.values();
-        for (int i = 0; i < types.length; i++) {
-            System.out.println((i + 1) + ". " + types[i].getName());
-        }
+        System.out.println("1. " + FigureType.RECTANGLE.getName());
+        System.out.println("2. " + FigureType.CIRCLE.getName());
         System.out.println("0. Завершить расчет");
         System.out.print("Выберите форму участка: ");
     }
 
     // преобразование номера пункта меню в значение enum
     private FigureType figureType(String choice) {
-        FigureType[] types = FigureType.values();
-        for (int i = 0; i < types.length; i++) {
-            if (Integer.toString(i + 1).equals(choice)) {
-                return types[i];
-            }
-        }
-        throw new IllegalArgumentException("Неизвестная форма участка.");
+        return switch (choice) {
+            case "1" -> FigureType.RECTANGLE;
+            case "2" -> FigureType.CIRCLE;
+            default -> throw new IllegalArgumentException("Неизвестная форма участка.");
+        };
     }
 
-    // чтение размеров и создание фигуры, null при отмене или конце ввода
+    // чтение размеров и создание фигуры, null при отмене
     public Figure readFigure(String choice) {
         FigureType type = figureType(choice);
         switch (type) {
@@ -84,17 +67,12 @@ public class ConsoleInput {
     private double readPositive(String prompt) {
         while (true) {
             System.out.print(prompt);
-            String input = readChoice();
-            if (input == null) {
+            String input = readChoice().replace(',', '.');
+            if (input.equals("0") || input.equals("0.0")) {
                 return 0;
             }
             try {
-                // различение точного нуля и ненулевого числа, округлённого до нуля в double
-                BigDecimal number = new BigDecimal(input.replace(',', '.'));
-                if (number.signum() == 0) {
-                    return 0;
-                }
-                double value = number.doubleValue();
+                double value = Double.parseDouble(input);
                 if (value <= 0 || !Double.isFinite(value)) {
                     throw new IllegalArgumentException("Размер должен быть положительным конечным числом.");
                 }

@@ -1,7 +1,7 @@
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 // калькулятор площадей с объектами прямоугольных и круглых участков
@@ -12,26 +12,34 @@ public class Task3 {
     // запуск программы и выполнение основного сценария
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        try {
+            runMenu(scanner);
+        } catch (NoSuchElementException e) {
+            System.out.println("Ввод завершен.");
+        }
+    }
+
+    // обработка пунктов главного меню
+    static void runMenu(Scanner scanner) {
 
         while (true) {
             printMenu();
             String choice = readChoice(scanner);
-            if (choice == null) {
-                return;
-            }
-            if (choice.equals("1")) {
-                if (!runCalculation(scanner)) {
+            switch (choice) {
+                case "1":
+                    runCalculation(scanner);
+                    break;
+                case "2":
+                    printProgramInfo();
+                    break;
+                case "3":
+                    printDeveloperInfo();
+                    break;
+                case "4":
+                    System.out.println("До свидания!");
                     return;
-                }
-            } else if (choice.equals("2")) {
-                printProgramInfo();
-            } else if (choice.equals("3")) {
-                printDeveloperInfo();
-            } else if (choice.equals("4")) {
-                System.out.println("До свидания!");
-                return;
-            } else {
-                System.out.println("Ошибка: выберите пункт от 1 до 4.");
+                default:
+                    System.out.println("Ошибка: выберите пункт от 1 до 4.");
             }
             System.out.println();
         }
@@ -47,8 +55,8 @@ public class Task3 {
         System.out.print("Ваш выбор: ");
     }
 
-    // один сеанс расчёта, false при конце ввода
-    static boolean runCalculation(Scanner scanner) {
+    // один сеанс расчёта
+    static void runCalculation(Scanner scanner) {
         // увеличение списка по мере добавления участков
         List<Figure> figures = new ArrayList<>();
         double total = 0;
@@ -57,9 +65,6 @@ public class Task3 {
         while (true) {
             printFigureMenu();
             String choice = readChoice(scanner);
-            if (choice == null) {
-                return false;
-            }
             if (choice.equals("0")) {
                 break;
             }
@@ -88,9 +93,6 @@ public class Task3 {
                 continue;
             }
             String next = readContinuation(scanner);
-            if (next == null) {
-                return false;
-            }
             if (next.equals("0")) {
                 break;
             }
@@ -98,10 +100,9 @@ public class Task3 {
         }
         if (figures.isEmpty()) {
             System.out.println("Расчет не выполнен: участки не добавлены.");
-            return true;
+            return;
         }
         printResults(figures, total);
-        return true;
     }
 
     // запрос на добавление ещё одного участка: 1 — да, 0 — нет
@@ -109,7 +110,7 @@ public class Task3 {
         while (true) {
             System.out.print("Добавить еще участок? (1 — да, 0 — нет): ");
             String choice = readChoice(scanner);
-            if (choice == null || choice.equals("1") || choice.equals("0")) {
+            if (choice.equals("1") || choice.equals("0")) {
                 return choice;
             }
             System.out.println("Ошибка: выберите 1 или 0.");
@@ -165,9 +166,9 @@ public class Task3 {
         System.out.println("Разработчик: Олейников Иван");
     }
 
-    // чтение строки без крайних пробелов, null при конце ввода
+    // чтение строки без крайних пробелов
     static String readChoice(Scanner scanner) {
-        return scanner.hasNextLine() ? scanner.nextLine().trim() : null;
+        return scanner.nextLine().trim();
     }
 
     // вывод форм участков и команды завершения
@@ -178,7 +179,7 @@ public class Task3 {
         System.out.print("Выберите форму участка: ");
     }
 
-    // чтение размеров и создание фигуры, null при отмене или конце ввода
+    // чтение размеров и создание фигуры, null при отмене
     static Figure readFigure(Scanner scanner, String choice) {
         if ("1".equals(choice)) {
             double length = readPositive(scanner, "Введите длину (м): ");
@@ -205,19 +206,17 @@ public class Task3 {
     static double readPositive(Scanner scanner, String prompt) {
         while (true) {
             System.out.print(prompt);
-            String input = readChoice(scanner);
-            if (input == null) {
+            String input = readChoice(scanner).replace(',', '.');
+            if (input.equals("0") || input.equals("0.0")) {
                 return 0;
             }
             try {
-                // отмена при точном нуле, отклонение ненулевого числа при округлении до нуля
-                BigDecimal number = new BigDecimal(input.replace(',', '.'));
-                double value = number.doubleValue();
-                if (number.signum() == 0 || (value > 0 && Double.isFinite(value))) {
+                double value = Double.parseDouble(input);
+                if (value > 0 && Double.isFinite(value)) {
                     return value;
                 }
             } catch (NumberFormatException e) {
-                // сообщение об ошибке и повторный ввод некорректного числа
+                // некорректная запись числа
             }
             System.out.println("Ошибка: введите положительное конечное число.");
         }

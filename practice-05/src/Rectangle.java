@@ -3,7 +3,6 @@ public final class Rectangle extends Figure {
     // неизменяемые размеры участка, заданные при создании
     private final double length;
     private final double width;
-    private final double area;
 
     // проверка сторон и создание прямоугольного участка
     public Rectangle(double length, double width) {
@@ -13,14 +12,13 @@ public final class Rectangle extends Figure {
         }
         this.length = length;
         this.width = width;
-        area = length * width;
-        validateArea(area);
+        validateArea(getArea());
     }
 
     // получение площади участка
     @Override
     public double getArea() {
-        return area;
+        return length * width;
     }
 
     // формирование строкового описания объекта

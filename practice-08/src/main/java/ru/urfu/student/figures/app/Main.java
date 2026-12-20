@@ -5,6 +5,7 @@ import ru.urfu.student.figures.storage.CsvHistoryStorage;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 // точка входа калькулятора площадей участков
@@ -18,6 +19,8 @@ public class Main {
             CalculationHistory history = new CalculationHistory(storage);
             ConsoleMenu menu = new ConsoleMenu(input, history);
             menu.run();
+        } catch (NoSuchElementException e) {
+            System.out.println("Ввод завершен.");
         } catch (IOException e) {
             System.out.println("Ошибка чтения истории: " + e.getMessage());
         }

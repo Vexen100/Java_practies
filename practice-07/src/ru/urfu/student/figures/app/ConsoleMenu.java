@@ -24,29 +24,21 @@ public class ConsoleMenu {
         this.history = history;
     }
 
-    // повтор главного меню до выхода или конца ввода
+    // обработка пунктов главного меню
     public void run() {
         while (true) {
             printMenu();
             String choice = input.readChoice();
-            if (choice == null) {
-                return;
-            }
-            if (choice.equals("1")) {
-                if (!runCalculation()) {
+            switch (choice) {
+                case "1" -> runCalculation();
+                case "2" -> printProgramInfo();
+                case "3" -> printDeveloperInfo();
+                case "4" -> {
+                    System.out.println("До свидания!");
                     return;
                 }
-            } else if (choice.equals("2")) {
-                printProgramInfo();
-            } else if (choice.equals("3")) {
-                printDeveloperInfo();
-            } else if (choice.equals("4")) {
-                System.out.println("До свидания!");
-                return;
-            } else if (choice.equals("5")) {
-                printHistory();
-            } else {
-                System.out.println("Ошибка: выберите пункт от 1 до 5.");
+                case "5" -> printHistory();
+                default -> System.out.println("Ошибка: выберите пункт от 1 до 5.");
             }
             System.out.println();
         }
@@ -63,8 +55,8 @@ public class ConsoleMenu {
         System.out.print("Ваш выбор: ");
     }
 
-    // один сеанс расчёта, false при конце ввода
-    private boolean runCalculation() {
+    // один сеанс расчёта
+    private void runCalculation() {
         // новый расчёт с пустым списком и нулевой суммой
         FigureService calculation = new FigureService();
         System.out.println("Добавляйте непересекающиеся участки. Размеры в метрах.");
@@ -72,30 +64,19 @@ public class ConsoleMenu {
         while (true) {
             input.printFigureMenu();
             String choice = input.readChoice();
-            if (choice == null) {
-                return false;
-            }
             if (choice.equals("0")) {
                 break;
             }
-            // повтор выбора формы при отмене или ошибке, выход при конце ввода
+            // повтор выбора формы при отмене или ошибке
             if (!addFigure(calculation, choice)) {
-                if (input.isInputEnded()) {
-                    return false;
-                }
                 continue;
             }
-            String next = readContinuation();
-            if (next == null) {
-                return false;
-            }
-            if (next.equals("0")) {
+            if (readContinuation().equals("0")) {
                 break;
             }
             System.out.println();
         }
         finishCalculation(calculation);
-        return true;
     }
 
     // добавление корректной фигуры, вывод текущей суммы
@@ -103,9 +84,7 @@ public class ConsoleMenu {
         try {
             Figure figure = input.readFigure(choice);
             if (figure == null) {
-                if (!input.isInputEnded()) {
-                    System.out.println("Участок не добавлен.");
-                }
+                System.out.println("Участок не добавлен.");
                 return false;
             }
             calculation.add(figure);
@@ -133,7 +112,7 @@ public class ConsoleMenu {
         while (true) {
             System.out.print("Добавить еще участок? (1 — да, 0 — нет): ");
             String choice = input.readChoice();
-            if (choice == null || choice.equals("1") || choice.equals("0")) {
+            if (choice.equals("1") || choice.equals("0")) {
                 return choice;
             }
             System.out.println("Ошибка: выберите 1 или 0.");
