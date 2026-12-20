@@ -23,8 +23,8 @@ public class ConsoleInput {
 
     // вывод форм участков и команды завершения
     public void printFigureMenu() {
-        System.out.println("1. " + FigureType.RECTANGLE.getName());
-        System.out.println("2. " + FigureType.CIRCLE.getName());
+        System.out.println("1. " + FigureType.RECTANGLE.getDisplayName());
+        System.out.println("2. " + FigureType.CIRCLE.getDisplayName());
         System.out.println("0. Завершить расчет");
         System.out.print("Выберите форму участка: ");
     }
@@ -73,14 +73,12 @@ public class ConsoleInput {
             }
             try {
                 double value = Double.parseDouble(input);
-                if (value <= 0 || !Double.isFinite(value)) {
-                    throw new IllegalArgumentException("Размер должен быть положительным конечным числом.");
+                if (value > 0 && Double.isFinite(value)) {
+                    return value;
                 }
-                return value;
+                System.out.println("Ошибка: Размер должен быть положительным конечным числом.");
             } catch (NumberFormatException e) {
                 System.out.println("Ошибка: введите число.");
-            } catch (IllegalArgumentException e) {
-                System.out.println("Ошибка: " + e.getMessage());
             }
         }
     }

@@ -6,14 +6,15 @@ public enum FigureType {
     CIRCLE("Круглый участок");
 
     // отображаемое название формы, отдельное от идентификатора enum
-    private final String name;
+    private final String displayName;
 
-    FigureType(String name) {
-        this.name = name;
+    // сохранение отображаемого названия формы
+    FigureType(String displayName) {
+        this.displayName = displayName;
     }
 
     // получение названия формы для меню
-    public String getName() {
-        return name;
+    public String getDisplayName() {
+        return displayName;
     }
 }

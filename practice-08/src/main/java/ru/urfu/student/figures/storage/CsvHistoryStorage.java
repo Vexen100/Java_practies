@@ -21,6 +21,8 @@ import java.util.List;
 
 // чтение и сохранение истории участков в CSV-файле
 public class CsvHistoryStorage {
+    // названия столбцов для записи и проверки заголовка
+    private static final List<String> HEADERS = List.of("type", "description", "area");
     private final Path file;
 
     // получение пути к файлу истории
@@ -37,7 +39,7 @@ public class CsvHistoryStorage {
                 .build();
         try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8);
              CSVParser parser = format.parse(reader)) {
-            if (!parser.getHeaderNames().equals(List.of("type", "description", "area"))) {
+            if (!parser.getHeaderNames().equals(HEADERS)) {
                 throw new IOException("Некорректный заголовок файла истории.");
             }
             List<FigureResult> results = new ArrayList<>();
@@ -57,7 +59,7 @@ public class CsvHistoryStorage {
 
     // преобразование строки CSV в запись результата с проверкой
     private FigureResult readResult(CSVRecord row) throws IOException {
-        if (row.size() != 3) {
+        if (row.size() != HEADERS.size()) {
             throw new IOException("Неверное количество полей в записи " + row.getRecordNumber());
         }
         try {
@@ -72,7 +74,7 @@ public class CsvHistoryStorage {
     // сохранение всей истории в CSV-файл
     public void save(List<FigureResult> results) throws IOException {
         try (CSVPrinter printer = CSVFormat.DEFAULT.print(file, StandardCharsets.UTF_8)) {
-            printer.printRecord("type", "description", "area");
+            printer.printRecord(HEADERS);
             for (FigureResult result : results) {
                 printer.printRecord(result.type().name(), result.description(), result.area());
             }

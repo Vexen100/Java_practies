@@ -9,14 +9,13 @@ public final class Circle extends Figure {
             throw new IllegalArgumentException("Радиус должен быть положительным числом.");
         }
         this.radius = radius;
+        validateArea(getArea());
     }
 
     // получение площади участка
     @Override
     public double getArea() {
-        double area = Math.PI * radius * radius;
-        validateArea(area);
-        return area;
+        return Math.PI * radius * radius;
     }
 
     // формирование строкового описания объекта

@@ -53,7 +53,7 @@ public class Task5 {
             }
 
             calculate(data);
-            if (!isValidResult(data[2])) {
+            if (!isPositiveFinite(data[2])) {
                 System.out.println("Ошибка: не удалось вычислить площадь. Введите другие стороны.");
                 continue;
             }
@@ -84,7 +84,7 @@ public class Task5 {
                 }
 
                 double value = numberScanner.nextDouble();
-                if (numberScanner.hasNext() || !isValidInput(value)) {
+                if (numberScanner.hasNext() || !isPositiveFinite(value)) {
                     System.out.println("Ошибка: введите одно положительное число или 0 для выхода.");
                     continue;
                 }
@@ -97,18 +97,13 @@ public class Task5 {
     }
 
     // проверка положительности и конечности введённой стороны
-    static boolean isValidInput(double value) {
+    static boolean isPositiveFinite(double value) {
         return value > 0 && Double.isFinite(value);
     }
 
     // вычисление площади и запись результата в массив
     static void calculate(double[] data) {
         data[2] = data[0] * data[1];
-    }
-
-    // проверка допустимости вычисленной площади
-    static boolean isValidResult(double value) {
-        return value > 0 && Double.isFinite(value);
     }
 
     // вывод вычисленной площади из массива

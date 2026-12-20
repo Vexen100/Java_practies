@@ -12,14 +12,13 @@ public final class Rectangle extends Figure {
         }
         this.length = length;
         this.width = width;
+        validateArea(getArea());
     }
 
     // получение площади участка
     @Override
     public double getArea() {
-        double area = length * width;
-        validateArea(area);
-        return area;
+        return length * width;
     }
 
     // формирование строкового описания объекта

@@ -40,7 +40,7 @@ public class FigureService {
 
     // преобразование фигур в записи истории в порядке добавления
     public List<FigureResult> toResults() {
-        List<FigureResult> results = new ArrayList<>();
+        List<FigureResult> results = new ArrayList<>(figures.size());
         for (Figure figure : figures) {
             results.add(FigureResult.fromFigure(figure));
         }

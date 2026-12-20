@@ -71,7 +71,7 @@ public class ConsoleMenu {
             if (!addFigure(calculation, choice)) {
                 continue;
             }
-            if (readContinuation().equals("0")) {
+            if (!askToContinue()) {
                 break;
             }
             System.out.println();
@@ -108,12 +108,15 @@ public class ConsoleMenu {
     }
 
     // запрос на добавление ещё одного участка: 1 — да, 0 — нет
-    private String readContinuation() {
+    private boolean askToContinue() {
         while (true) {
             System.out.print("Добавить еще участок? (1 — да, 0 — нет): ");
             String choice = input.readChoice();
-            if (choice.equals("1") || choice.equals("0")) {
-                return choice;
+            if (choice.equals("1")) {
+                return true;
+            }
+            if (choice.equals("0")) {
+                return false;
             }
             System.out.println("Ошибка: выберите 1 или 0.");
         }

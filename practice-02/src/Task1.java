@@ -18,12 +18,12 @@ public class Task1 {
             return;
         }
 
+        System.out.println("Сумма не определена: ln(1) = 0.");
         if (n == 1) {
-            System.out.println("Сумма не определена: ln(1) = 0.");
             return;
         }
 
-        // начало суммирования с 2 из-за ln(1) = 0
+        // сумма только определённых слагаемых, начиная с 2
         double sum = 0;
         for (long i = 2; i <= n; i++) {
             sum += 1.0 / Math.log(i);

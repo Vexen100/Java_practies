@@ -21,7 +21,6 @@ public class Task3 {
 
     // обработка пунктов главного меню
     static void runMenu(Scanner scanner) {
-
         while (true) {
             printMenu();
             String choice = readChoice(scanner);
@@ -68,10 +67,6 @@ public class Task3 {
             if (choice.equals("0")) {
                 break;
             }
-            if (!choice.equals("1") && !choice.equals("2")) {
-                System.out.println("Ошибка: выберите 0, 1 или 2.");
-                continue;
-            }
             try {
                 Figure figure = readFigure(scanner, choice);
                 if (figure == null) {
@@ -92,8 +87,7 @@ public class Task3 {
                 System.out.println("Ошибка: " + e.getMessage());
                 continue;
             }
-            String next = readContinuation(scanner);
-            if (next.equals("0")) {
+            if (!askToContinue(scanner)) {
                 break;
             }
             System.out.println();
@@ -106,12 +100,15 @@ public class Task3 {
     }
 
     // запрос на добавление ещё одного участка: 1 — да, 0 — нет
-    static String readContinuation(Scanner scanner) {
+    static boolean askToContinue(Scanner scanner) {
         while (true) {
             System.out.print("Добавить еще участок? (1 — да, 0 — нет): ");
             String choice = readChoice(scanner);
-            if (choice.equals("1") || choice.equals("0")) {
-                return choice;
+            if (choice.equals("1")) {
+                return true;
+            }
+            if (choice.equals("0")) {
+                return false;
             }
             System.out.println("Ошибка: выберите 1 или 0.");
         }
@@ -215,10 +212,10 @@ public class Task3 {
                 if (value > 0 && Double.isFinite(value)) {
                     return value;
                 }
+                System.out.println("Ошибка: введите положительное конечное число.");
             } catch (NumberFormatException e) {
-                // некорректная запись числа
+                System.out.println("Ошибка: введите число.");
             }
-            System.out.println("Ошибка: введите положительное конечное число.");
         }
     }
 }
