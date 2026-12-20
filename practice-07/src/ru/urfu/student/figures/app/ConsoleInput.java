@@ -8,14 +8,18 @@ import ru.urfu.student.figures.model.Rectangle;
 import java.math.BigDecimal;
 import java.util.Scanner;
 
+// Читает и проверяет ввод, создаёт фигуры выбранного типа.
 public class ConsoleInput {
     private final Scanner scanner;
+    // Флаг нужен, чтобы отличить EOF от отмены ввода размера.
     private boolean inputEnded;
 
+    // Получает Scanner, общий для консольного ввода.
     public ConsoleInput(Scanner scanner) {
         this.scanner = scanner;
     }
 
+    // Читает строку; при конце ввода возвращает null и устанавливает флаг.
     public String readChoice() {
         if (!scanner.hasNextLine()) {
             inputEnded = true;
@@ -24,11 +28,14 @@ public class ConsoleInput {
         return scanner.nextLine().trim();
     }
 
+    // Позволяет отличить конец потока ввода от обычной отмены.
     public boolean isInputEnded() {
         return inputEnded;
     }
 
+    // Выводит доступные формы участков и команду завершения.
     public void printFigureMenu() {
+        // Массив всех известных форм уже предоставляется перечислением.
         FigureType[] types = FigureType.values();
         for (int i = 0; i < types.length; i++) {
             System.out.println((i + 1) + ". " + types[i].getName());
@@ -37,6 +44,7 @@ public class ConsoleInput {
         System.out.print("Выберите форму участка: ");
     }
 
+    // Преобразует номер пункта меню в значение перечисления.
     private FigureType figureType(String choice) {
         FigureType[] types = FigureType.values();
         for (int i = 0; i < types.length; i++) {
@@ -47,6 +55,7 @@ public class ConsoleInput {
         throw new IllegalArgumentException("Неизвестная форма участка.");
     }
 
+    // Читает размеры и создаёт фигуру; null означает отмену или конец ввода.
     public Figure readFigure(String choice) {
         FigureType type = figureType(choice);
         switch (type) {
@@ -71,6 +80,7 @@ public class ConsoleInput {
         }
     }
 
+    // Повторяет запрос до корректного размера или команды отмены.
     private double readPositive(String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -79,6 +89,7 @@ public class ConsoleInput {
                 return 0;
             }
             try {
+                // Точный ноль отделяем от ненулевого числа, округляющегося до нуля в double.
                 BigDecimal number = new BigDecimal(input.replace(',', '.'));
                 if (number.signum() == 0) {
                     return 0;

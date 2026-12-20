@@ -5,52 +5,53 @@ import ru.urfu.student.figures.model.Figure;
 import ru.urfu.student.figures.model.FigureResult;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
+// Хранит участки одного расчёта, суммирует и сортирует площади.
 public class FigureService {
-    public static final int MAX_FIGURES = 10_000;
-
-    private final Figure[] figures = new Figure[MAX_FIGURES];
-    private int count;
+    // Динамический список: число участков заранее неизвестно.
+    private final List<Figure> figures = new ArrayList<>();
     private double total;
 
+    // Проверяет фигуру, добавляет её и обновляет общую площадь.
     public void add(Figure figure) {
-        if (figure == null || isFull()) {
+        if (figure == null) {
             throw new IllegalArgumentException("Невозможно добавить участок.");
         }
+        // Проверяем сумму до изменения состояния расчёта.
         double updatedTotal = total + figure.getArea();
         if (!Double.isFinite(updatedTotal)) {
             throw new InvalidAreaException("Общая площадь слишком велика.");
         }
-        figures[count] = figure;
-        count++;
+        figures.add(figure);
         total = updatedTotal;
     }
 
+    // Возвращает количество добавленных участков без отдельного счётчика.
     public int getCount() {
-        return count;
+        return figures.size();
     }
 
+    // Возвращает общую площадь текущего расчёта.
     public double getTotal() {
         return total;
     }
 
-    public boolean isFull() {
-        return count == figures.length;
-    }
-
+    // Преобразует фигуры в записи истории в порядке добавления.
     public List<FigureResult> toResults() {
         List<FigureResult> results = new ArrayList<>();
-        for (int i = 0; i < count; i++) {
-            results.add(FigureResult.fromFigure(figures[i]));
+        for (Figure figure : figures) {
+            results.add(FigureResult.fromFigure(figure));
         }
         return results;
     }
 
-    public Figure[] sortedFigures() {
-        Figure[] sorted = Arrays.copyOf(figures, count);
-        Arrays.sort(sorted);
+    // Возвращает отсортированную копию списка, не меняя исходный порядок.
+    public List<Figure> sortedFigures() {
+        // Сортируем копию, сохраняя порядок добавления для истории.
+        List<Figure> sorted = new ArrayList<>(figures);
+        Collections.sort(sorted);
         return sorted;
     }
 }

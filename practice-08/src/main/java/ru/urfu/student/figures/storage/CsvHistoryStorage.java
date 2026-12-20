@@ -19,25 +19,30 @@ import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
+// Читает и сохраняет историю участков в CSV-файле.
 public class CsvHistoryStorage {
     private final Path file;
 
+    // Запоминает абсолютный путь к файлу истории.
     public CsvHistoryStorage(Path file) {
         this.file = file.toAbsolutePath();
     }
 
+    // Загружает историю из CSV; отсутствующий файл означает пустую историю.
     public List<FigureResult> load() throws IOException {
         try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8);
              CSVParser parser = CSVFormat.DEFAULT.parse(reader)) {
-            List<CSVRecord> rows = parser.getRecords();
-            if (rows.isEmpty() || !isHeader(rows.get(0))) {
+            // Читаем записи по одной, не создавая второй список всех строк файла.
+            Iterator<CSVRecord> rows = parser.iterator();
+            if (!rows.hasNext() || !isHeader(rows.next())) {
                 throw new IOException("Некорректный заголовок файла истории.");
             }
             List<FigureResult> results = new ArrayList<>();
-            for (int i = 1; i < rows.size(); i++) {
-                results.add(readResult(rows.get(i)));
+            while (rows.hasNext()) {
+                results.add(readResult(rows.next()));
             }
             return results;
         } catch (NoSuchFileException e) {
@@ -47,11 +52,13 @@ public class CsvHistoryStorage {
         }
     }
 
+    // Проверяет названия и количество столбцов CSV.
     private boolean isHeader(CSVRecord row) {
         return row.size() == 3 && row.get(0).equals("type")
                 && row.get(1).equals("description") && row.get(2).equals("area");
     }
 
+    // Преобразует строку CSV в проверенную запись результата.
     private FigureResult readResult(CSVRecord row) throws IOException {
         if (row.size() != 3) {
             throw new IOException("Неверное количество полей в записи " + row.getRecordNumber());
@@ -65,7 +72,9 @@ public class CsvHistoryStorage {
         }
     }
 
+    // Записывает историю во временный файл и заменяет основной после успеха.
     public void save(List<FigureResult> results) throws IOException {
+        // Временный файл создаётся рядом с основным для безопасной замены.
         Path temporary = Files.createTempFile(file.getParent(), "history-", ".tmp");
         try {
             try (CSVPrinter printer = CSVFormat.DEFAULT.print(temporary, StandardCharsets.UTF_8)) {
@@ -74,6 +83,7 @@ public class CsvHistoryStorage {
                     printer.printRecord(result.type().name(), result.description(), result.area());
                 }
             }
+            // Сначала пробуем атомарную замену, если файловая система её поддерживает.
             try {
                 Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING,
                         StandardCopyOption.ATOMIC_MOVE);

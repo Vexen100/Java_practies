@@ -1,6 +1,8 @@
 import java.util.Scanner;
 
+// Выводит цифры положительного целого числа справа налево.
 public class Task3 {
+    // Запускает программу и выполняет основной сценарий.
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -17,6 +19,7 @@ public class Task3 {
         }
 
         System.out.print("Цифры справа налево: ");
+        // Остаток от деления даёт последнюю цифру, деление убирает её.
         while (n > 0) {
             int digit = n % 10;
             System.out.print(digit);

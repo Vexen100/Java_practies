@@ -1,6 +1,8 @@
 import java.util.Scanner;
 
+// Обходит квадратную матрицу уголками.
 public class Task4 {
+    // Запускает программу и выполняет основной сценарий.
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Размер матрицы: ");
@@ -26,6 +28,7 @@ public class Task4 {
             }
         }
 
+        // Каждый уголок: вниз по столбцу, затем вправо по строке без повторения угла.
         for (int k = 0; k < n; k++) {
             for (int i = 0; i < n - k; i++) {
                 System.out.print(matrix[i][k] + " ");

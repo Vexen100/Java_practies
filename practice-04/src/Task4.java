@@ -1,5 +1,8 @@
+// Демонстрирует полиморфизм на массиве из шести файлов.
 public class Task4 {
+    // Запускает программу и выполняет основной сценарий.
     public static void main(String[] args) {
+        // По заданию массив содержит ровно два объекта каждого вида файла.
         File[] files = {
                 new TextFile("text1.txt", 1200, 30),
                 new TextFile("text2.txt", 900, 18),

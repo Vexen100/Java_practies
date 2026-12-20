@@ -1,6 +1,8 @@
 import java.util.Scanner;
 
+// Выводит по два элемента массива с начала и с конца.
 public class Task1 {
+    // Запускает программу и выполняет основной сценарий.
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Размер массива: ");
@@ -14,6 +16,7 @@ public class Task1 {
             return;
         }
 
+        // Размер массива заранее известен из ввода.
         int[] array = new int[n];
         System.out.println("Элементы массива:");
         for (int i = 0; i < array.length; i++) {
@@ -24,6 +27,7 @@ public class Task1 {
             array[i] = scanner.nextInt();
         }
 
+        // Два индекса движутся навстречу, не повторяя элементы.
         int left = 0;
         int right = array.length - 1;
         while (left <= right) {

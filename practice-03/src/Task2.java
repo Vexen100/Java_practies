@@ -1,6 +1,8 @@
 import java.util.Scanner;
 
+// Подсчитывает количество различных элементов массива.
 public class Task2 {
+    // Запускает программу и выполняет основной сценарий.
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Размер массива: ");
@@ -14,6 +16,7 @@ public class Task2 {
             return;
         }
 
+        // Размер массива заранее известен из ввода.
         int[] array = new int[n];
         System.out.println("Элементы массива:");
         for (int i = 0; i < array.length; i++) {
@@ -24,6 +27,7 @@ public class Task2 {
             array[i] = scanner.nextInt();
         }
 
+        // Считаем элемент только при первом появлении в массиве.
         int count = 0;
         for (int i = 0; i < array.length; i++) {
             boolean found = false;
