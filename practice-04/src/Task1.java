@@ -1,6 +1,6 @@
-// Демонстрирует создание датчиков и проверку температуры.
+// демонстрация создания датчиков и проверки температуры
 public class Task1 {
-    // Запускает программу и выполняет основной сценарий.
+    // запуск программы и выполнение основного сценария
     public static void main(String[] args) {
         TemperatureSensor first = new TemperatureSensor("T1", "Кабинет", 18, 25, 21);
         TemperatureSensor second = new TemperatureSensor("T2", "Зал", 15, 28, 20);
@@ -11,7 +11,7 @@ public class Task1 {
         first.updateTemperature(25);
         System.out.println(first.getDescription());
 
-        // Проверяем, что недопустимые параметры вызывают исключения.
+        // проверка возникновения исключений при недопустимых параметрах
         try {
             second.updateTemperature(30);
         } catch (IllegalArgumentException e) {

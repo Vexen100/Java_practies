@@ -7,16 +7,16 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-// Хранит результаты завершённых расчётов и выдаёт их по площади.
+// хранение результатов завершённых расчётов, сортировка по площади
 public class CalculationHistory {
     private final List<FigureResult> results = new ArrayList<>();
 
-    // Добавляет новые результаты в историю текущего запуска.
+    // добавление результатов в историю текущего запуска
     public void add(List<FigureResult> newResults) {
         results.addAll(newResults);
     }
 
-    // Возвращает отсортированную копию истории или исключение, если она пуста.
+    // сортировка копии истории, исключение при отсутствии результатов
     public List<FigureResult> sortedResults() throws EmptyHistoryException {
         if (results.isEmpty()) {
             throw new EmptyHistoryException("История расчетов пуста.");

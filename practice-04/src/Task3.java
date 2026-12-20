@@ -4,12 +4,12 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
 
-// Калькулятор площадей с объектами прямоугольных и круглых участков.
+// калькулятор площадей с объектами прямоугольных и круглых участков
 public class Task3 {
     private static final double SMALL_AREA_THRESHOLD = 0.01;
     private static final double LARGE_AREA_THRESHOLD = 1_000_000_000;
 
-    // Запускает программу и выполняет основной сценарий.
+    // запуск программы и выполнение основного сценария
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -37,7 +37,7 @@ public class Task3 {
         }
     }
 
-    // Выводит доступные пункты главного меню.
+    // вывод пунктов главного меню
     static void printMenu() {
         System.out.println("=== Калькулятор площадей участков ===");
         System.out.println("1. Выполнить расчет");
@@ -47,9 +47,9 @@ public class Task3 {
         System.out.print("Ваш выбор: ");
     }
 
-    // Организует один расчёт и возвращает false при конце ввода.
+    // один сеанс расчёта, false при конце ввода
     static boolean runCalculation(Scanner scanner) {
-        // Размер списка растёт по мере добавления участков.
+        // увеличение списка по мере добавления участков
         List<Figure> figures = new ArrayList<>();
         double total = 0;
         System.out.println("Добавляйте непересекающиеся участки. Размеры в метрах.");
@@ -74,7 +74,7 @@ public class Task3 {
                     continue;
                 }
                 double area = figure.getArea();
-                // Проверяем сумму до изменения списка, чтобы не потерять текущий расчёт.
+                // проверка суммы перед изменением списка, сохранение текущего расчёта при ошибке
                 if (!Double.isFinite(total + area)) {
                     System.out.println("Ошибка: общая площадь слишком велика.");
                     continue;
@@ -104,7 +104,7 @@ public class Task3 {
         return true;
     }
 
-    // Запрашивает, добавлять ли ещё участок: 1 — да, 0 — нет.
+    // запрос на добавление ещё одного участка: 1 — да, 0 — нет
     static String readContinuation(Scanner scanner) {
         while (true) {
             System.out.print("Добавить еще участок? (1 — да, 0 — нет): ");
@@ -116,7 +116,7 @@ public class Task3 {
         }
     }
 
-    // Выводит участки в порядке добавления, ищет минимум и максимум.
+    // вывод участков в порядке добавления, поиск минимума и максимума
     static void printResults(List<Figure> figures, double total) {
         int count = figures.size();
         System.out.println("=== Итоги расчета ===");
@@ -143,13 +143,13 @@ public class Task3 {
         System.out.println("Расчет завершен.");
     }
 
-    // Форматирует площадь с учётом очень малых и больших значений.
+    // форматирование площади с учётом очень малых и больших значений
     static String formatArea(double area) {
         String pattern = area < SMALL_AREA_THRESHOLD || area >= LARGE_AREA_THRESHOLD ? "%.6g" : "%.2f";
         return String.format(Locale.ROOT, pattern, area).replace('.', ',') + " м²";
     }
 
-    // Выводит назначение программы и правила расчёта.
+    // вывод назначения программы и правил расчёта
     static void printProgramInfo() {
         System.out.println("Программа помогает планировать благоустройство территории:");
         System.out.println("рассчитывает площади отдельных участков и общую площадь работ.");
@@ -160,17 +160,17 @@ public class Task3 {
         System.out.println("Площади отображаются приближенно в квадратных метрах.");
     }
 
-    // Выводит информацию о разработчике.
+    // вывод информации о разработчике
     static void printDeveloperInfo() {
         System.out.println("Разработчик: Олейников Иван");
     }
 
-    // Читает строку без крайних пробелов; null означает конец ввода.
+    // чтение строки без крайних пробелов, null при конце ввода
     static String readChoice(Scanner scanner) {
         return scanner.hasNextLine() ? scanner.nextLine().trim() : null;
     }
 
-    // Выводит доступные формы участков и команду завершения.
+    // вывод форм участков и команды завершения
     static void printFigureMenu() {
         System.out.println("1. Прямоугольный участок");
         System.out.println("2. Круглый участок");
@@ -178,7 +178,7 @@ public class Task3 {
         System.out.print("Выберите форму участка: ");
     }
 
-    // Читает размеры и создаёт фигуру; null означает отмену или конец ввода.
+    // чтение размеров и создание фигуры, null при отмене или конце ввода
     static Figure readFigure(Scanner scanner, String choice) {
         if ("1".equals(choice)) {
             double length = readPositive(scanner, "Введите длину (м): ");
@@ -201,7 +201,7 @@ public class Task3 {
         return new Circle(radius);
     }
 
-    // Повторяет запрос до корректного размера или команды отмены.
+    // повтор запроса до корректного размера или отмены
     static double readPositive(Scanner scanner, String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -210,14 +210,14 @@ public class Task3 {
                 return 0;
             }
             try {
-                // Точный ноль означает отмену; ненулевое число не должно округлиться до нуля.
+                // отмена при точном нуле, отклонение ненулевого числа при округлении до нуля
                 BigDecimal number = new BigDecimal(input.replace(',', '.'));
                 double value = number.doubleValue();
                 if (number.signum() == 0 || (value > 0 && Double.isFinite(value))) {
                     return value;
                 }
             } catch (NumberFormatException e) {
-                // Некорректное число: сообщение выводится ниже, ввод повторяется.
+                // сообщение об ошибке и повторный ввод некорректного числа
             }
             System.out.println("Ошибка: введите положительное конечное число.");
         }

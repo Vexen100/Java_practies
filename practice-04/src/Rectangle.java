@@ -1,10 +1,10 @@
-// Прямоугольный участок с длиной и шириной в метрах.
+// прямоугольный участок с длиной и шириной в метрах
 public final class Rectangle extends Figure {
-    // Размеры участка задаются при создании и больше не меняются.
+    // неизменяемые размеры участка, заданные при создании
     private final double length;
     private final double width;
 
-    // Проверяет стороны и создаёт корректный прямоугольный участок.
+    // проверка сторон и создание прямоугольного участка
     public Rectangle(double length, double width) {
         if (!Double.isFinite(length) || !Double.isFinite(width)
                 || length <= 0 || width <= 0) {
@@ -14,7 +14,7 @@ public final class Rectangle extends Figure {
         this.width = width;
     }
 
-    // Возвращает площадь участка.
+    // получение площади участка
     @Override
     public double getArea() {
         double area = length * width;
@@ -22,13 +22,13 @@ public final class Rectangle extends Figure {
         return area;
     }
 
-    // Формирует строковое описание объекта.
+    // формирование строкового описания объекта
     @Override
     public String toString() {
         return "Прямоугольный участок (" + length + " × " + width + " м)";
     }
 
-    // Сравнивает объекты по типу и их параметрам.
+    // сравнение объектов по типу и параметрам
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -42,7 +42,7 @@ public final class Rectangle extends Figure {
                 && Double.compare(width, other.width) == 0;
     }
 
-    // Вычисляет хеш-код по тем же параметрам, что и equals().
+    // вычисление хеш-кода по тем же параметрам, что и equals()
     @Override
     public int hashCode() {
         return 31 * Double.hashCode(length) + Double.hashCode(width);

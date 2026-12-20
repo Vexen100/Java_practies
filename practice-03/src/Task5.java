@@ -1,8 +1,8 @@
 import java.util.Scanner;
 
-// Калькулятор площади прямоугольника с передачей данных через массив.
+// калькулятор площади прямоугольника с передачей данных через массив
 public class Task5 {
-    // Запускает программу и выполняет основной сценарий.
+    // запуск программы и выполнение основного сценария
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -32,7 +32,7 @@ public class Task5 {
         }
     }
 
-    // Выводит доступные пункты главного меню.
+    // вывод пунктов главного меню
     static void printMenu() {
         System.out.println("=== Главное меню ===");
         System.out.println("1. Выполнить расчет");
@@ -42,9 +42,9 @@ public class Task5 {
         System.out.print("Ваш выбор: ");
     }
 
-    // Организует ввод двух сторон, вычисление и вывод результата.
+    // ввод двух сторон, вычисление и вывод результата
     static boolean runCalculation(Scanner scanner) {
-        // По условию массив передаёт три значения: стороны a, b и площадь.
+        // массив из трёх значений по условию: стороны a, b и площадь
         double[] data = new double[3];
 
         while (true) {
@@ -63,7 +63,7 @@ public class Task5 {
         }
     }
 
-    // Заполняет массив сторонами; false означает отмену или конец ввода.
+    // заполнение массива сторонами, false при отмене или конце ввода
     static boolean readInput(Scanner scanner, double[] data) {
         for (int i = 0; i < 2; i++) {
             while (true) {
@@ -96,33 +96,33 @@ public class Task5 {
         return true;
     }
 
-    // Проверяет, что введённая сторона положительна и конечна.
+    // проверка положительности и конечности введённой стороны
     static boolean isValidInput(double value) {
         return value > 0 && Double.isFinite(value);
     }
 
-    // Вычисляет произведение сторон и записывает площадь в массив.
+    // вычисление площади и запись результата в массив
     static void calculate(double[] data) {
         data[2] = data[0] * data[1];
     }
 
-    // Проверяет допустимость вычисленной площади.
+    // проверка допустимости вычисленной площади
     static boolean isValidResult(double value) {
         return value > 0 && Double.isFinite(value);
     }
 
-    // Выводит вычисленную площадь из массива данных.
+    // вывод вычисленной площади из массива
     static void printResult(double[] data) {
         System.out.println("Площадь прямоугольника: " + data[2]);
     }
 
-    // Выводит назначение программы и правила расчёта.
+    // вывод назначения программы и правил расчёта
     static void printProgramInfo() {
         System.out.println("Программа вычисляет площадь прямоугольника: S = a * b.");
         System.out.println("Стороны должны быть положительными числами.");
     }
 
-    // Выводит информацию о разработчике.
+    // вывод информации о разработчике
     static void printDeveloperInfo() {
         System.out.println("Разработчик:");
         System.out.println("Олейников Иван");

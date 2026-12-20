@@ -9,27 +9,27 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-// Хранит результаты завершённых расчётов и выдаёт их по площади.
+// хранение результатов завершённых расчётов, сортировка по площади
 public class CalculationHistory {
     private final CsvHistoryStorage storage;
     private List<FigureResult> results;
 
-    // Загружает сохранённые результаты при создании истории.
+    // загрузка сохранённых результатов при создании истории
     public CalculationHistory(CsvHistoryStorage storage) throws IOException {
         this.storage = storage;
         results = storage.load();
     }
 
-    // Дополняет историю и обновляет её только после успешной записи.
+    // добавление результатов, обновление истории после успешной записи
     public void add(List<FigureResult> newResults) throws IOException {
-        // При ошибке записи старая история в памяти остаётся неизменной.
+        // сохранение прежней истории в памяти при ошибке записи
         List<FigureResult> updated = new ArrayList<>(results);
         updated.addAll(newResults);
         storage.save(updated);
         results = updated;
     }
 
-    // Возвращает отсортированную копию истории или исключение, если она пуста.
+    // сортировка копии истории, исключение при отсутствии результатов
     public List<FigureResult> sortedResults() throws EmptyHistoryException {
         if (results.isEmpty()) {
             throw new EmptyHistoryException("История расчетов пуста.");

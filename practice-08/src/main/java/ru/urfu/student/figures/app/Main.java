@@ -7,9 +7,9 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Scanner;
 
-// Точка входа калькулятора площадей участков.
+// точка входа калькулятора площадей участков
 public class Main {
-    // Создаёт компоненты приложения и запускает консольное меню.
+    // создание компонентов приложения и запуск консольного меню
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         ConsoleInput input = new ConsoleInput(scanner);

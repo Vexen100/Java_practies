@@ -1,8 +1,8 @@
 import java.util.Scanner;
 
-// Вычисляет сумму определённых слагаемых 1 / ln(i).
+// вычисление суммы определённых слагаемых 1 / ln(i)
 public class Task1 {
-    // Запускает программу и выполняет основной сценарий.
+    // запуск программы и выполнение основного сценария
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -23,7 +23,7 @@ public class Task1 {
             return;
         }
 
-        // Начинаем с 2, поскольку ln(1) равен нулю.
+        // начало суммирования с 2 из-за ln(1) = 0
         double sum = 0;
         for (long i = 2; i <= n; i++) {
             sum += 1.0 / Math.log(i);

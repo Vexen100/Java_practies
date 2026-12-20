@@ -22,20 +22,20 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-// Читает и сохраняет историю участков в CSV-файле.
+// чтение и сохранение истории участков в CSV-файле
 public class CsvHistoryStorage {
     private final Path file;
 
-    // Запоминает абсолютный путь к файлу истории.
+    // сохранение абсолютного пути к файлу истории
     public CsvHistoryStorage(Path file) {
         this.file = file.toAbsolutePath();
     }
 
-    // Загружает историю из CSV; отсутствующий файл означает пустую историю.
+    // загрузка истории из CSV, пустая история при отсутствии файла
     public List<FigureResult> load() throws IOException {
         try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8);
              CSVParser parser = CSVFormat.DEFAULT.parse(reader)) {
-            // Читаем записи по одной, не создавая второй список всех строк файла.
+            // чтение записей по одной без промежуточного списка строк файла
             Iterator<CSVRecord> rows = parser.iterator();
             if (!rows.hasNext() || !isHeader(rows.next())) {
                 throw new IOException("Некорректный заголовок файла истории.");
@@ -52,13 +52,13 @@ public class CsvHistoryStorage {
         }
     }
 
-    // Проверяет названия и количество столбцов CSV.
+    // проверка названий и количества столбцов CSV
     private boolean isHeader(CSVRecord row) {
         return row.size() == 3 && row.get(0).equals("type")
                 && row.get(1).equals("description") && row.get(2).equals("area");
     }
 
-    // Преобразует строку CSV в проверенную запись результата.
+    // преобразование строки CSV в запись результата с проверкой
     private FigureResult readResult(CSVRecord row) throws IOException {
         if (row.size() != 3) {
             throw new IOException("Неверное количество полей в записи " + row.getRecordNumber());
@@ -72,9 +72,9 @@ public class CsvHistoryStorage {
         }
     }
 
-    // Записывает историю во временный файл и заменяет основной после успеха.
+    // запись истории во временный файл, замена основного после успешной записи
     public void save(List<FigureResult> results) throws IOException {
-        // Временный файл создаётся рядом с основным для безопасной замены.
+        // создание временного файла рядом с основным для безопасной замены
         Path temporary = Files.createTempFile(file.getParent(), "history-", ".tmp");
         try {
             try (CSVPrinter printer = CSVFormat.DEFAULT.print(temporary, StandardCharsets.UTF_8)) {
@@ -83,7 +83,7 @@ public class CsvHistoryStorage {
                     printer.printRecord(result.type().name(), result.description(), result.area());
                 }
             }
-            // Сначала пробуем атомарную замену, если файловая система её поддерживает.
+            // атомарная замена файла при поддержке файловой системой
             try {
                 Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING,
                         StandardCopyOption.ATOMIC_MOVE);

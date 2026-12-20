@@ -1,4 +1,4 @@
-// Датчик температуры с заданным помещением и допустимым диапазоном.
+// датчик температуры с заданным помещением и допустимым диапазоном
 public class TemperatureSensor {
     private final String name;
     private final String room;
@@ -6,7 +6,7 @@ public class TemperatureSensor {
     private final double maxTemperature;
     private double temperature;
 
-    // Проверяет параметры датчика и задаёт начальную температуру.
+    // проверка параметров датчика, установка начальной температуры
     public TemperatureSensor(String name, String room, double minTemperature,
                              double maxTemperature, double temperature) {
         if (name == null || name.trim().isEmpty()) {
@@ -27,7 +27,7 @@ public class TemperatureSensor {
         updateTemperature(temperature);
     }
 
-    // Проверяет допустимый диапазон и обновляет температуру.
+    // проверка допустимого диапазона и обновление температуры
     public final void updateTemperature(double newTemperature) {
         if (!Double.isFinite(newTemperature)
                 || newTemperature < minTemperature || newTemperature > maxTemperature) {
@@ -36,7 +36,7 @@ public class TemperatureSensor {
         temperature = newTemperature;
     }
 
-    // Возвращает понятное текстовое описание объекта.
+    // получение текстового описания объекта
     public String getDescription() {
         return "Датчик: " + name + ", помещение: " + room
                 + ", температура: " + temperature

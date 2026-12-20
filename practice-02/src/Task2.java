@@ -1,8 +1,8 @@
 import java.util.Scanner;
 
-// Вычисляет приближение arctan(x) с помощью ряда.
+// приближённое вычисление arctan(x) с помощью ряда
 public class Task2 {
-    // Запускает программу и выполняет основной сценарий.
+    // запуск программы и выполнение основного сценария
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -30,7 +30,7 @@ public class Task2 {
             return;
         }
 
-        // Слагаемые ряда имеют нечётные степени и чередующиеся знаки.
+        // нечётные степени и чередующиеся знаки слагаемых ряда
         double sum = 0;
         for (long i = 0; i <= n; i++) {
             long degree = 2 * i + 1;

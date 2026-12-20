@@ -6,12 +6,12 @@
     <groupId>ru.urfu.student</groupId>
     <artifactId>figures</artifactId>
     <version>1.0.0</version>
-    <!-- Версия Java и кодировка исходников. -->
+    <!-- версия Java и кодировка исходников -->
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-    <!-- Библиотека для чтения и записи истории в CSV. -->
+    <!-- библиотека для чтения и записи истории в CSV -->
     <dependencies>
         <dependency>
             <groupId>org.apache.commons</groupId>
@@ -19,7 +19,7 @@
             <version>1.10.0</version>
         </dependency>
     </dependencies>
-    <!-- Плагины компиляции и запуска приложения. -->
+    <!-- плагины компиляции и запуска приложения -->
     <build>
         <plugins>
             <plugin>

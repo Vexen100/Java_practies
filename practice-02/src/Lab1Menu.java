@@ -1,8 +1,8 @@
 import java.util.Scanner;
 
-// Консольное меню для вычисления функции и просмотра информации.
+// консольное меню для вычисления функции и просмотра информации
 public class Lab1Menu {
-    // Запускает программу и выполняет основной сценарий.
+    // запуск программы и выполнение основного сценария
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -32,7 +32,7 @@ public class Lab1Menu {
         }
     }
 
-    // Выводит доступные пункты главного меню.
+    // вывод пунктов главного меню
     static void printMenu() {
         System.out.println("=== Главное меню ===");
         System.out.println("1. Выполнить расчет");
@@ -42,7 +42,7 @@ public class Lab1Menu {
         System.out.print("Ваш выбор: ");
     }
 
-    // Читает x, проверяет его и вычисляет значение функции.
+    // ввод и проверка x, вычисление значения функции
     static boolean runCalculation(Scanner scanner) {
         while (true) {
             System.out.print("Введите x > 0 (0 — выход): ");
@@ -82,19 +82,19 @@ public class Lab1Menu {
         }
     }
 
-    // Вычисляет функцию по заданной формуле.
+    // вычисление функции по заданной формуле
     static double calculate(double x) {
         return Math.pow(x, 5) + Math.pow(Math.log(x), 3)
                 + Math.sqrt(Math.pow(x, 3));
     }
 
-    // Выводит назначение программы и правила расчёта.
+    // вывод назначения программы и правил расчёта
     static void printProgramInfo() {
         System.out.println("Программа вычисляет y = x^5 + ln(x)^3 + sqrt(x^3).");
         System.out.println("Область допустимых значений: x > 0.");
     }
 
-    // Выводит информацию о разработчике.
+    // вывод информации о разработчике
     static void printDeveloperInfo() {
         System.out.println("Разработчик:");
         System.out.println("Олейников Иван");

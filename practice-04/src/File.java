@@ -1,9 +1,9 @@
-// Базовый класс файла с именем и размером в байтах.
+// базовый класс файла с именем и размером в байтах
 public class File {
     private final String name;
     private final long size;
 
-    // Проверяет и сохраняет общие параметры файла.
+    // проверка и сохранение общих параметров файла
     public File(String name, long size) {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Имя файла не задано.");
@@ -15,28 +15,28 @@ public class File {
         this.size = size;
     }
 
-    // Возвращает имя файла.
+    // получение имени файла
     public String getName() {
         return name;
     }
 
-    // Возвращает размер файла в байтах.
+    // получение размера файла в байтах
     public long getSize() {
         return size;
     }
 
-    // Возвращает понятное текстовое описание объекта.
+    // получение текстового описания объекта
     public String getDescription() {
         return "Файл " + name + ", размер: " + size + " байт";
     }
 
-    // Формирует строковое описание объекта.
+    // формирование строкового описания объекта
     @Override
     public String toString() {
         return "File{name='" + name + "', size=" + size + "}";
     }
 
-    // Сравнивает объекты по типу и их параметрам.
+    // сравнение объектов по типу и параметрам
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -49,7 +49,7 @@ public class File {
         return size == other.size && name.equals(other.name);
     }
 
-    // Вычисляет хеш-код по тем же параметрам, что и equals().
+    // вычисление хеш-кода по тем же параметрам, что и equals()
     @Override
     public int hashCode() {
         int result = name.hashCode();

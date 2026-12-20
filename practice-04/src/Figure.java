@@ -1,9 +1,9 @@
-// Общий тип участков: задаёт вычисление площади и общие правила.
+// общий тип участков, контракт для расчёта площади и общие правила
 public abstract class Figure {
-    // Возвращает площадь участка.
+    // получение площади участка
     public abstract double getArea();
 
-    // Проверяет, что площадь положительна и конечна.
+    // проверка положительной конечной площади
     static void validateArea(double area) {
         if (!Double.isFinite(area) || area <= 0) {
             throw new IllegalArgumentException("Площадь вне допустимого диапазона.");

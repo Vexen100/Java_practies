@@ -1,8 +1,8 @@
-// Текстовый файл с количеством строк.
+// текстовый файл с количеством строк
 public class TextFile extends File {
     private final int lineCount;
 
-    // Создаёт текстовый файл и проверяет количество строк.
+    // создание текстового файла и проверка количества строк
     public TextFile(String name, long size, int lineCount) {
         super(name, size);
         if (lineCount < 0) {
@@ -11,21 +11,21 @@ public class TextFile extends File {
         this.lineCount = lineCount;
     }
 
-    // Возвращает понятное текстовое описание объекта.
+    // получение текстового описания объекта
     @Override
     public String getDescription() {
         return "Текстовый файл " + getName() + ", размер: " + getSize()
                 + " байт, строк: " + lineCount;
     }
 
-    // Формирует строковое описание объекта.
+    // формирование строкового описания объекта
     @Override
     public String toString() {
         return "TextFile{name='" + getName() + "', size=" + getSize()
                 + ", lineCount=" + lineCount + "}";
     }
 
-    // Сравнивает объекты по типу и их параметрам.
+    // сравнение объектов по типу и параметрам
     @Override
     public boolean equals(Object obj) {
         if (!super.equals(obj)) {
@@ -35,7 +35,7 @@ public class TextFile extends File {
         return lineCount == other.lineCount;
     }
 
-    // Вычисляет хеш-код по тем же параметрам, что и equals().
+    // вычисление хеш-кода по тем же параметрам, что и equals()
     @Override
     public int hashCode() {
         return 31 * super.hashCode() + lineCount;

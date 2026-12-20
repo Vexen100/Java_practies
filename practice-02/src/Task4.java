@@ -1,8 +1,8 @@
 import java.util.Scanner;
 
-// Определяет целочисленные границы интервала для двух чисел.
+// определение целочисленных границ интервала для двух чисел
 public class Task4 {
-    // Запускает программу и выполняет основной сценарий.
+    // запуск программы и выполнение основного сценария
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -23,7 +23,7 @@ public class Task4 {
         printInterval(a, b);
     }
 
-    // Вычисляет целые границы и выводит интервал.
+    // вычисление целых границ и вывод интервала
     static void printInterval(double a, double b) {
         if (!Double.isFinite(a) || !Double.isFinite(b)) {
             System.out.println("Ошибка: числа должны быть конечными.");
@@ -39,7 +39,7 @@ public class Task4 {
         double c = Math.ceil(max);
         double d = Math.floor(min);
 
-        // Убираем отрицательный ноль при форматировании границ.
+        // устранение отрицательного нуля при форматировании границ
         if (c == 0) {
             c = 0;
         }

@@ -1,9 +1,9 @@
-// Круглый участок, задаваемый радиусом в метрах.
+// круглый участок, задаваемый радиусом в метрах
 public final class Circle extends Figure {
-    // Размеры участка задаются при создании и больше не меняются.
+    // неизменяемые размеры участка, заданные при создании
     private final double radius;
 
-    // Проверяет радиус и создаёт корректный круглый участок.
+    // проверка радиуса и создание круглого участка
     public Circle(double radius) {
         if (!Double.isFinite(radius) || radius <= 0) {
             throw new IllegalArgumentException("Радиус должен быть положительным числом.");
@@ -11,7 +11,7 @@ public final class Circle extends Figure {
         this.radius = radius;
     }
 
-    // Возвращает площадь участка.
+    // получение площади участка
     @Override
     public double getArea() {
         double area = Math.PI * radius * radius;
@@ -19,13 +19,13 @@ public final class Circle extends Figure {
         return area;
     }
 
-    // Формирует строковое описание объекта.
+    // формирование строкового описания объекта
     @Override
     public String toString() {
         return "Круглый участок (радиус " + radius + " м)";
     }
 
-    // Сравнивает объекты по типу и их параметрам.
+    // сравнение объектов по типу и параметрам
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -38,7 +38,7 @@ public final class Circle extends Figure {
         return Double.compare(radius, other.radius) == 0;
     }
 
-    // Вычисляет хеш-код по тем же параметрам, что и equals().
+    // вычисление хеш-кода по тем же параметрам, что и equals()
     @Override
     public int hashCode() {
         return Double.hashCode(radius);

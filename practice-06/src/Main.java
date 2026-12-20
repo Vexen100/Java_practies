@@ -5,12 +5,12 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
 
-// Консольный калькулятор: меню, ввод и расчёт площадей.
+// консольный калькулятор: меню, ввод и расчёт площадей
 public class Main {
     private static final double SMALL_AREA_THRESHOLD = 0.01;
     private static final double LARGE_AREA_THRESHOLD = 1_000_000_000;
 
-    // Запускает программу и выполняет основной сценарий.
+    // запуск программы и выполнение основного сценария
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         List<FigureResult> history = new ArrayList<>();
@@ -41,7 +41,7 @@ public class Main {
         }
     }
 
-    // Выводит доступные пункты главного меню.
+    // вывод пунктов главного меню
     static void printMenu() {
         System.out.println("=== Калькулятор площадей участков ===");
         System.out.println("1. Выполнить расчет");
@@ -52,9 +52,9 @@ public class Main {
         System.out.print("Ваш выбор: ");
     }
 
-    // Организует один расчёт и возвращает false при конце ввода.
+    // один сеанс расчёта, false при конце ввода
     static boolean runCalculation(Scanner scanner, List<FigureResult> history) {
-        // Размер списка растёт по мере добавления участков.
+        // увеличение списка по мере добавления участков
         List<Figure> figures = new ArrayList<>();
         double total = 0;
         System.out.println("Добавляйте непересекающиеся участки. Размеры в метрах.");
@@ -75,7 +75,7 @@ public class Main {
                     continue;
                 }
                 double area = figure.getArea();
-                // Проверяем сумму до изменения списка, чтобы не потерять текущий расчёт.
+                // проверка суммы перед изменением списка, сохранение текущего расчёта при ошибке
                 if (!Double.isFinite(total + area)) {
                     System.out.println("Ошибка: общая площадь слишком велика.");
                     continue;
@@ -108,7 +108,7 @@ public class Main {
         return true;
     }
 
-    // Запрашивает, добавлять ли ещё участок: 1 — да, 0 — нет.
+    // запрос на добавление ещё одного участка: 1 — да, 0 — нет
     static String readContinuation(Scanner scanner) {
         while (true) {
             System.out.print("Добавить еще участок? (1 — да, 0 — нет): ");
@@ -120,10 +120,10 @@ public class Main {
         }
     }
 
-    // Выводит участки, количество, крайние и общую площади.
+    // вывод участков, количества, минимальной, максимальной и общей площади
     static void printResults(List<Figure> figures, double total) {
         int count = figures.size();
-        // Comparable задаёт естественную сортировку по площади.
+        // естественная сортировка по площади через Comparable
         Collections.sort(figures);
         System.out.println("=== Итоги расчета ===");
         System.out.println("Количество участков: " + count);
@@ -141,13 +141,13 @@ public class Main {
         System.out.println("Расчет завершен.");
     }
 
-    // Форматирует площадь с учётом очень малых и больших значений.
+    // форматирование площади с учётом очень малых и больших значений
     static String formatArea(double area) {
         String pattern = area < SMALL_AREA_THRESHOLD || area >= LARGE_AREA_THRESHOLD ? "%.6g" : "%.2f";
         return String.format(Locale.ROOT, pattern, area).replace('.', ',') + " м²";
     }
 
-    // Показывает историю, отсортированную по площади.
+    // вывод истории по возрастанию площади
     static void printHistory(List<FigureResult> history) {
         if (history.isEmpty()) {
             System.out.println("История расчетов пуста.");
@@ -161,7 +161,7 @@ public class Main {
         }
     }
 
-    // Выводит назначение программы и правила расчёта.
+    // вывод назначения программы и правил расчёта
     static void printProgramInfo() {
         System.out.println("Программа помогает планировать благоустройство территории:");
         System.out.println("рассчитывает площади отдельных участков и общую площадь работ.");
@@ -174,17 +174,17 @@ public class Main {
         System.out.println("История содержит площади отдельных участков за текущий запуск.");
     }
 
-    // Выводит информацию о разработчике.
+    // вывод информации о разработчике
     static void printDeveloperInfo() {
         System.out.println("Разработчик: Олейников Иван");
     }
 
-    // Читает строку без крайних пробелов; null означает конец ввода.
+    // чтение строки без крайних пробелов, null при конце ввода
     static String readChoice(Scanner scanner) {
         return scanner.hasNextLine() ? scanner.nextLine().trim() : null;
     }
 
-    // Выводит доступные формы участков и команду завершения.
+    // вывод форм участков и команды завершения
     static void printFigureMenu() {
         FigureType[] types = FigureType.values();
         for (int i = 0; i < types.length; i++) {
@@ -194,7 +194,7 @@ public class Main {
         System.out.print("Выберите форму участка: ");
     }
 
-    // Читает размеры и создаёт фигуру; null означает отмену или конец ввода.
+    // чтение размеров и создание фигуры, null при отмене или конце ввода
     static Figure readFigure(Scanner scanner, String choice) {
         FigureType type = null;
         FigureType[] types = FigureType.values();
@@ -229,7 +229,7 @@ public class Main {
         }
     }
 
-    // Повторяет запрос до корректного размера или команды отмены.
+    // повтор запроса до корректного размера или отмены
     static double readPositive(Scanner scanner, String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -238,14 +238,14 @@ public class Main {
                 return 0;
             }
             try {
-                // Точный ноль означает отмену; ненулевое число не должно округлиться до нуля.
+                // отмена при точном нуле, отклонение ненулевого числа при округлении до нуля
                 BigDecimal number = new BigDecimal(input.replace(',', '.'));
                 double value = number.doubleValue();
                 if (number.signum() == 0 || (value > 0 && Double.isFinite(value))) {
                     return value;
                 }
             } catch (NumberFormatException e) {
-                // Некорректное число: сообщение выводится ниже, ввод повторяется.
+                // сообщение об ошибке и повторный ввод некорректного числа
             }
             System.out.println("Ошибка: введите положительное конечное число.");
         }

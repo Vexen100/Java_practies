@@ -10,7 +10,7 @@ import ru.urfu.student.figures.service.FigureService;
 import java.util.List;
 import java.util.Locale;
 
-// Управляет консольным меню, расчётами и просмотром истории.
+// управление консольным меню, расчётами и просмотром истории
 public class ConsoleMenu {
     private static final double SMALL_AREA_THRESHOLD = 0.01;
     private static final double LARGE_AREA_THRESHOLD = 1_000_000_000;
@@ -18,13 +18,13 @@ public class ConsoleMenu {
     private final ConsoleInput input;
     private final CalculationHistory history;
 
-    // Получает компоненты ввода и истории от Main.
+    // получение компонентов ввода и истории из Main
     public ConsoleMenu(ConsoleInput input, CalculationHistory history) {
         this.input = input;
         this.history = history;
     }
 
-    // Повторяет главное меню до выхода или конца ввода.
+    // повтор главного меню до выхода или конца ввода
     public void run() {
         while (true) {
             printMenu();
@@ -52,7 +52,7 @@ public class ConsoleMenu {
         }
     }
 
-    // Выводит доступные пункты главного меню.
+    // вывод пунктов главного меню
     private void printMenu() {
         System.out.println("=== Калькулятор площадей участков ===");
         System.out.println("1. Выполнить расчет");
@@ -63,9 +63,9 @@ public class ConsoleMenu {
         System.out.print("Ваш выбор: ");
     }
 
-    // Организует один расчёт и возвращает false при конце ввода.
+    // один сеанс расчёта, false при конце ввода
     private boolean runCalculation() {
-        // Каждый новый расчёт начинается с пустого списка и нулевой суммы.
+        // новый расчёт с пустым списком и нулевой суммой
         FigureService calculation = new FigureService();
         System.out.println("Добавляйте непересекающиеся участки. Размеры в метрах.");
         System.out.println("0 при вводе размера отменяет добавление участка.");
@@ -78,7 +78,7 @@ public class ConsoleMenu {
             if (choice.equals("0")) {
                 break;
             }
-            // При отмене или ошибке повторяем выбор формы; конец ввода завершает работу.
+            // повтор выбора формы при отмене или ошибке, выход при конце ввода
             if (!addFigure(calculation, choice)) {
                 if (input.isInputEnded()) {
                     return false;
@@ -98,7 +98,7 @@ public class ConsoleMenu {
         return true;
     }
 
-    // Добавляет корректную фигуру и показывает текущую сумму.
+    // добавление корректной фигуры, вывод текущей суммы
     private boolean addFigure(FigureService calculation, String choice) {
         try {
             Figure figure = input.readFigure(choice);
@@ -118,7 +118,7 @@ public class ConsoleMenu {
         }
     }
 
-    // Завершает непустой расчёт, сохраняет историю и выводит итог.
+    // завершение непустого расчёта, сохранение истории и вывод итогов
     private void finishCalculation(FigureService calculation) {
         if (calculation.getCount() == 0) {
             System.out.println("Расчет не выполнен: участки не добавлены.");
@@ -128,7 +128,7 @@ public class ConsoleMenu {
         printResults(calculation);
     }
 
-    // Запрашивает, добавлять ли ещё участок: 1 — да, 0 — нет.
+    // запрос на добавление ещё одного участка: 1 — да, 0 — нет
     private String readContinuation() {
         while (true) {
             System.out.print("Добавить еще участок? (1 — да, 0 — нет): ");
@@ -140,7 +140,7 @@ public class ConsoleMenu {
         }
     }
 
-    // Выводит участки, количество, крайние и общую площади.
+    // вывод участков, количества, минимальной, максимальной и общей площади
     private void printResults(FigureService calculation) {
         List<Figure> figures = calculation.sortedFigures();
         int count = figures.size();
@@ -160,13 +160,13 @@ public class ConsoleMenu {
         System.out.println("Расчет завершен.");
     }
 
-    // Форматирует площадь с учётом очень малых и больших значений.
+    // форматирование площади с учётом очень малых и больших значений
     private String formatArea(double area) {
         String pattern = area < SMALL_AREA_THRESHOLD || area >= LARGE_AREA_THRESHOLD ? "%.6g" : "%.2f";
         return String.format(Locale.ROOT, pattern, area).replace('.', ',') + " м²";
     }
 
-    // Показывает историю, отсортированную по площади.
+    // вывод истории по возрастанию площади
     private void printHistory() {
         try {
             List<FigureResult> sorted = history.sortedResults();
@@ -179,7 +179,7 @@ public class ConsoleMenu {
         }
     }
 
-    // Выводит назначение программы и правила расчёта.
+    // вывод назначения программы и правил расчёта
     private void printProgramInfo() {
         System.out.println("Программа помогает планировать благоустройство территории:");
         System.out.println("рассчитывает площади отдельных участков и общую площадь работ.");
@@ -192,7 +192,7 @@ public class ConsoleMenu {
         System.out.println("История содержит площади отдельных участков за текущий запуск.");
     }
 
-    // Выводит информацию о разработчике.
+    // вывод информации о разработчике
     private void printDeveloperInfo() {
         System.out.println("Разработчик: Олейников Иван");
     }

@@ -1,19 +1,19 @@
-// Общий тип участков: задаёт вычисление площади и общие правила.
+// общий тип участков, контракт для расчёта площади и общие правила
 public abstract class Figure implements Comparable<Figure> {
-    // Возвращает площадь участка.
+    // получение площади участка
     public abstract double getArea();
 
-    // Проверяет, что площадь положительна и конечна.
+    // проверка положительной конечной площади
     static void validateArea(double area) {
         if (!Double.isFinite(area) || area <= 0) {
             throw new IllegalArgumentException("Площадь вне допустимого диапазона.");
         }
     }
 
-    // Возвращает форму участка из перечисления.
+    // получение формы участка из enum
     public abstract FigureType getType();
 
-    // Сравнивает объекты по площади для стандартной сортировки.
+    // сравнение объектов по площади для стандартной сортировки
     @Override
     public int compareTo(Figure other) {
         return Double.compare(getArea(), other.getArea());
